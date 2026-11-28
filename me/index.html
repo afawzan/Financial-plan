@@ -64,6 +64,7 @@ header.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
 .logo svg{width:20px;height:20px}
 header.top h1{font-size:19px;font-weight:700}
 .saved{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-inline-start:auto;padding:6px 8px;border-radius:10px}.saved:active{background:var(--sunk)}
+.saved[hidden]{display:none}.saved{background:var(--warn-soft);color:var(--warn);font-weight:600}
 .saved i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--good-soft)}
 .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
 
@@ -242,6 +243,15 @@ main.anim>*:nth-child(2){animation-delay:.04s}main.anim>*:nth-child(3){animation
 .rk{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--sunk);font-size:12px;font-weight:700;color:var(--muted)}
 .txd{display:flex;justify-content:space-between}
 .lnk{border:0;background:none;color:var(--brand);font:inherit;font-size:12.5px;cursor:pointer;padding:0}
+.hero.dash .l2{font-size:13px;opacity:.75;margin-top:10px}.hero.dash .title small{font-size:15px;opacity:.7;font-weight:500}
+.tiles.t4{grid-template-columns:repeat(4,1fr);gap:6px}.tiles.t4 .tile{padding:8px 8px}.tiles.t4 .l{font-size:11px}.tiles.t4 .v{font-size:15px}
+.dues{display:flex;flex-direction:column}.due{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.due:first-child{border-top:0}
+.due .dn{flex:1;min-width:0}.due .dot2{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);flex:none}.due.ok .dot2{background:var(--good);border-color:var(--good);box-shadow:inset 0 0 0 3px var(--surface)}.due.ok .dn,.due.ok .num{color:var(--muted)}
+.dtot{display:flex;justify-content:space-between;padding-top:10px;margin-top:4px;border-top:1.5px solid var(--line2);font-weight:700;font-size:14px}
+.progs{display:flex;flex-direction:column;gap:12px}.pg .pgt{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:5px}.pg small{font-size:12px;display:block;margin-top:3px}
+.upc{display:flex;flex-direction:column}.up{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}.up:first-child{border-top:0}
+.ud{flex:none;width:46px;text-align:center;font-size:11px;color:var(--muted);line-height:1.2;background:var(--sunk);border-radius:10px;padding:5px 0}.ud b{display:block;font-size:14px;color:var(--ink)}
+.ut{flex:1;font-size:14px}.ui{font-size:12px;color:var(--muted)}
 .tip{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--brand-soft);font-size:14px;line-height:1.55}
 .tip.warn{background:var(--warn-soft)}.tip.bad{background:var(--bad-soft)}.tip.good{background:var(--good-soft)}
 .tip svg.i{margin-top:1px}
@@ -365,7 +375,7 @@ ul.plain{margin:0;padding-inline-start:18px}ul.plain li{margin:5px 0}
 
 <script>
 "use strict";
-var ENC={"salt":"EAO/ckqcqf66is/rdR/Y2w==","iv":"3b9m/bujNpKZgWGC","iter":600000,"ct":"82vvfZQqbUjEuNOUWtB8zcPXt9Ss+m7kVkt6RMcNJLWw0onta2gZiQ6UmcyODpMOMJenOw25XsHTpsFZvYp/NG4zQbLGhDw1lEJv8toYpHoN10IruJe4OC92Ta77WdxtBlf452r1AJFREKQTf/E3Auxpit/JerNf46lGRyAvQyfPyh9gZwSO+ImUXT02CmhwdTpCdMkK8nbEQJBIvBhkJN+sUfw2xWTHmTAxoJ03AN8cLfErdhCLSTgmgxE3re//hGxCBzwfKLrEkC9k9l6C0HXfVFC+hX1fH+W3wXVTyqQLcDZfmO2QZ4yoyduY5tG45iY9Q/QPvKdK1w6Oco2iz8YPrI1GajdTd4ToCDERZciqFNmBysW0E3uAGeBv0OzX6xrw9UkC6K/yifR3qKN+OMD+y+Z+G8LahTG2yDTvN7fHJ3ODdxMG8t8gWy3DxqbNynlAzGtdBhw5aGvkLejtWKvog646Orhc9p5gARVihvxVgJm0lej2C9xj1x0X8autNka9mIB2Zr2m2EElICf6T0hD6iXOmRN3Glqt6sC9ARIOawrUNQ2OBYzYnwNfioYbNi1hYbsTgwE33QW0G5VyUtuvrfNXF/LtDhlnx6cg7PsPiFmsiDjvCUzr7SMKO7+eI1DNpEGTjRXRbfvU1il++0VdBfP9tAHJtN7ppw6fiL2A6NQQy0SMBklKM5nzWV/DLrZplhJx8L3t40XsvjrYECjL6H1rCldQ8vdCAl7omFjHYU03QbIxOhPFJ+xi0gesmBPf+Vw68ChWVb9bPABotmUV9U4fSTn1TOVF/AfyGZ16ZsArPYPs238v+aX1+pLV5Kc6YDSTn7wfUf5JzNAnKQoD8SKk+8uKxoN0WkbSgNmgj0KV7J0tbx1UX6piD8EhoEaD0bYN3VBUEiS10lIl+4idsRveYSUV/UtsGeSH++E+cwY2fletxYXDkveHaZXd411m6WaEuHuehJMOEUbGjf0jYyY7B+lE7PkdLqdLSGgu2jpwWCXd1YGFkZ79oKCBpl9UozeQcNei/1RA7pD3AMM0VTBLaAYRJtloOkSQQfhESR8SxF6S9S4AXnz9V66Q8cn4IMYpGb2mOwCwax/+d9jldeFB2RVWN8Nc4LqXgsplMqaDqzc/fGBnC4PrkCu9A162eVa3KVcu+wzXJvIp748u6D+HI+Vi8IosofU+zY/Hfge5FyEMfSNTvSJNzR7tElvahpz9Nq7/ZzqlWpBwLvlhgcCmuGgWHmmREowYjwrUxh5u/4QJ3mjjB/+v94pASMlQFAS/UCbIgEvmhXxceFYaYlbv7XTPac5m0XNpgiDpoJMe2nnJ6g=="};
+var ENC={"salt":"IljTSQDn4Ly1gTUKQzCGbA==","iv":"R+P6O8MIsDynZpFV","iter":600000,"ct":"LkxShR8NzEvm7gvJoCFnVYsTLozQwSQGZGXDVkLBO1BEYYCGuCRrfWVYbQ4n07tblP5X7mpJg/f+KpjbkBAy4QcRk0HMgQlysIzXvswLfmnfJlQyuSioLE4sXgcUaCu2XQsaoz1jkGPpv0xJvCOwHnOQDUvRKFJQ9lv/40enNzFVvmi6A9GmezejOKVdtHOLH5VkruUkh9FPMGqYPV869IxxQg11CwEmpQnflVqHguYefo4QY9pU0wxRKtkE+xJH7Vxjv9deMh8lXl4YJYNAyTXhqRfv0bLoXVZs8bH1+DiPVUtOAAuMHpBfOyoN3MzcVULaDMqi2uVJzCjiDmaLfTlYPmhvs1JKPFNQKyiWPCvFopQiuWJ+xOa9ln0QPHFjNhd6VPo9H7O6Rq5Llw/DKcTP/idoO4KYasPJMDynQSIG77VByPbJdAQQb5Bt/OmJw08E16uTg424rJNezbT/D/p/s5ZpBCrF3ImzEGRdfiAM/5IFlLE2mNkm0uVCIDnUsPdsW58y6ueCclHg7Tmf7TkT498IisbU1WkMn5iZ8Ub/GXmgWmXVse5tw8uMO/DCmjmsTaG3BOTJz184rEUjL9CeZaq0IcJRJu9/T/Gk61c8fKuyES445JdGAn9ejpxm1lofJtGDSYidT93oOo9K6g/MZO/oIZksM26Qsg2FTU83jr8ubBHReIHxpS7gic6as70/5w+SW533UJQRdn0lDUOfPg3tescE3VURyadsGhYRIFxAiNy05LNdNoT0mWHUqrY177h5w6L7SVtTPTqfGOSPod0HOOyk472TL6+J9fH0NquCtHO4i8mK22RVYvCZRgD1NRV1gp3eIYR6PBc8mT65oafndy7ojvcqn8YMuofyO+EBwMMKIliuc2L2p2LByiA0IGV5YSmt8jmN+lVfFidOqVO4cCqW494Nz0DNbcN7x/pyl3fRtf9pwSXGg9TC52qs0hRJYGiou6cmlsvqcTHWKbjJ0VXV2p53hN7wr/0tvbLYdfZcEyX7BTAc+Z37grOL1bDS7mgCIKhMN264cpMfe0YJfDbYVtHl5b0FE3BsxlcVWQAYrIYCieM0da0sl2iWp1HcD89XsCVhuFbNEOVys3qzf17B+5nm9zzLDO5Z6szE6swMD7NRR84R9AOj1W5fjjFMupTs3SOPlEtoKQ3qhveank5KHgEZ5MD5P2QLZYh04D3MoxVPupcuFWuxmcbizydggx5lfBv4aqB9HUQKSqg9T83hWcljoKG4BY3lMfu/pEyHLEXIZ0R9IKKbWSO5nbWhMMBLHTdK55XfPBP1YGXuCA7BNwMLViO1aLDYqSbB0sUWAw=="};
 var LS="khutati-me-v2",LS_OLD="khutati-me-v1";
 var AR_M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 var AR_S=["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"];
@@ -441,7 +451,7 @@ function api(path,opt){opt=opt||{};var hd={"Accept":"application/vnd.github+json
   return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+path,{method:opt.method||"GET",headers:hd,body:opt.body?JSON.stringify(opt.body):undefined,cache:"no-store"})}
 function utf8b64(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64utf8(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,""))))}
-function setSaved(s){cloud=s;var el=document.querySelector(".saved");if(!el)return;var m={ok:["متزامن","var(--good)"],busy:["جارٍ الحفظ…","var(--warn)"],local:["غير متزامن","var(--warn)"],ro:["للقراءة فقط","var(--warn)"],err:["تعذّرت المزامنة","var(--bad)"],auth:["المفتاح غير صالح","var(--bad)"],wait:["جارٍ الاتصال…","var(--muted)"]}[s];el.querySelector("span").textContent=m[0];el.querySelector("i").style.background=m[1]}
+function setSaved(s){cloud=s;var el=document.querySelector(".saved");if(!el)return;el.hidden=(s==="ok"||s==="busy"||s==="wait");var m={ok:["متزامن","var(--good)"],busy:["جارٍ الحفظ…","var(--warn)"],local:["غير متزامن","var(--warn)"],ro:["للقراءة فقط","var(--warn)"],err:["تعذّرت المزامنة","var(--bad)"],auth:["المفتاح غير صالح","var(--bad)"],wait:["جارٍ الاتصال…","var(--muted)"]}[s];el.querySelector("span").textContent=m[0];el.querySelector("i").style.background=m[1]}
 function saveST(){if(!KEY)return;ST.at=Date.now();encObj(ST).then(function(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}});
   if(!TOKEN){setSaved(cloud==="ro"?"ro":"local");return}dirty=true;setSaved("busy");clearTimeout(saveT);saveT=setTimeout(flush,1200)}
 function ensureBranch(){return api("/git/ref/heads/"+GH.branch).then(function(r){if(r.ok)return true;if(r.status!==404)throw {s:r.status};
@@ -464,7 +474,7 @@ function loadToken(){try{var raw=localStorage.getItem(LS_TOK);if(!raw)return Pro
 function saveToken(t){TOKEN=t;if(!t){try{localStorage.removeItem(LS_TOK)}catch(e){}return Promise.resolve()}return encObj({t:t}).then(function(o){try{localStorage.setItem(LS_TOK,JSON.stringify(o))}catch(e){}})}
 function adoptST(s){if(!s||typeof s!=="object")return;
   ST.paid=s.paid&&typeof s.paid==="object"?s.paid:{};ST.extra=+s.extra||0;ST.cfg=s.cfg&&typeof s.cfg==="object"?s.cfg:{};
-  ST.todo=s.todo&&typeof s.todo==="object"?s.todo:(ST.paid._todo||{});delete ST.paid._todo;ST.theme=s.theme||"auto";ST.at=+s.at||0;ST.tx=s.tx&&typeof s.tx==="object"?s.tx:{};ST.mer=s.mer&&typeof s.mer==="object"?s.mer:{};ST.trackFrom=s.trackFrom||null;if(fixDates())setTrackFrom(true);
+  ST.todo=s.todo&&typeof s.todo==="object"?s.todo:(ST.paid._todo||{});delete ST.paid._todo;ST.theme=s.theme||"auto";ST.at=+s.at||0;ST.tx=s.tx&&typeof s.tx==="object"?s.tx:{};ST.mer=s.mer&&typeof s.mer==="object"?s.mer:{};ST.trackFrom=s.trackFrom||null;ST.rec=+s.rec||0;if(fixDates())setTrackFrom(true);
   // migrate v1 keys ok:fx0 -> amounts
   Object.keys(ST.paid).forEach(function(m){var pc=ST.paid[m];Object.keys(pc).forEach(function(k){if(k.indexOf("ok:")===0){delete pc[k]}})})}
 function loadST(){var raw=null,loc=null;try{raw=localStorage.getItem(LS)||localStorage.getItem(LS_OLD)}catch(e){}try{loc=raw?JSON.parse(raw):null}catch(e){}
@@ -473,7 +483,7 @@ function loadST(){var raw=null,loc=null;try{raw=localStorage.getItem(LS)||localS
     var remoteP=Promise.race([remoteGet(),new Promise(function(r,j){setTimeout(function(){j({s:"timeout"})},10000)})]).then(function(o){if(!o)return {none:1};return decS(o).catch(function(){return {bad:1}})}).catch(function(){return {fail:1}});
     return Promise.all([localP,remoteP])}).then(function(v){var l=v[0],r=v[1];
     if(r&&r.bad){if(l)adoptST(l);BLOCK=true;cloud="err";return}
-    if(r&&!r.none&&!r.fail){var pick=(l&&(l.at||0)>(r.at||0))?l:r;adoptST(pick);if(pick===l&&TOKEN){dirty=true;setTimeout(flush,800);cloud="busy"}else cloud=TOKEN?"ok":"ro"}
+    if(r&&!r.none&&!r.fail){var pick=(l&&(l.at||0)>(r.at||0))?l:r,other=pick===l?r:l,mg=other?mergeInto(pick,other):0;adoptST(pick);if(mg&&TOKEN){dirty=true;setTimeout(flush,800)}if(pick===l&&TOKEN){dirty=true;setTimeout(flush,800);cloud="busy"}else cloud=TOKEN?"ok":"ro"}
     else{if(l)adoptST(l);if(TOKEN&&l&&r&&r.none){dirty=true;setTimeout(flush,800);cloud="busy"}else cloud=TOKEN?(r&&r.fail?"err":"ok"):"local"}})}
 
 /* ================= config ================= */
@@ -595,6 +605,14 @@ function nameDate(name){var nm=normDigits(String(name||"")).match(/(\d{4})(\d{2}
   if(y>=2000&&y<2100)return nm[1]+"-"+nm[2]+"-"+nm[3]+"T"+hm;
   if(y>=1400&&y<1500){var g=hijriMap()[y+"-"+(+nm[2])+"-"+(+nm[3])];if(g)return g+"T"+hm}
   return null}
+function mergeInto(base,o){var n=0;if(!o||typeof o!=="object")return 0;base.tx=base.tx||{};base.paid=base.paid||{};base.mer=base.mer||{};
+  Object.keys(o.tx||{}).forEach(function(k){if(!base.tx[k]){base.tx[k]=o.tx[k];n++}});
+  Object.keys(o.paid||{}).forEach(function(m){if(!base.paid[m]){base.paid[m]=o.paid[m];n++}});
+  Object.keys(o.mer||{}).forEach(function(k){if(!base.mer[k])base.mer[k]=o.mer[k]});return n}
+function recoverHistory(){if(!KEY||ST.rec>=2)return Promise.resolve(0);var got=0;
+  return api("/commits?sha="+GH.branch+"&path="+GH.path+"&per_page=60").then(function(r){return r.ok?r.json():[]}).then(function(cs){var ch=Promise.resolve();
+    (cs||[]).forEach(function(c){ch=ch.then(function(){return api("/contents/"+GH.path+"?ref="+c.sha).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var o=JSON.parse(b64utf8(j.content));return decS(o).then(function(st){got+=mergeInto(ST,st)}).catch(function(){})}).catch(function(){})})});
+    return ch}).then(function(){fixDates();ST.rec=2;if(got)setTrackFrom(true);saveST();if(got){if(!$("#app").hidden)render(true);toast("تمت استعادة بيانات سابقة")}return got}).catch(function(){return 0})}
 function setTrackFrom(force){if(ST.trackFrom&&!force)return;var fst=txList().filter(function(t){return t.s!=="m"}).slice(-1)[0];if(!fst)return;var fm=fst.d.slice(0,7),st=(BASE||D||{}).start||fm;ST.trackFrom=(+fst.d.slice(8,10)<=2?fm:addM(fm,1));if(ST.trackFrom<st)ST.trackFrom=st}
 function fixDates(){var o=ST.tx||{},ch=0;Object.keys(o).forEach(function(k){var t=o[k];if(t&&t.d&&+t.d.slice(0,4)<2000){var nd=nameDate(k);if(nd){t.d=nd;ch++}}});return ch}
 function parseSMS(text,name){
@@ -628,7 +646,7 @@ function syncInbox(){if(!TOKEN||TRK.state==="busy")return Promise.resolve();TRK.
     old.forEach(function(f){pendingDel.push({name:f.name,sha:f.sha})});
     var chain=Promise.resolve(),added=0;
     nw.slice(0,200).forEach(function(f){chain=chain.then(function(){return api2("/contents/"+GD.dir+"/"+encodeURIComponent(f.name)).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var txt="";try{txt=b64utf8(j.content)}catch(e){return}
-      var p=parseSMS(txt,f.name);ST.tx[f.name]=p.skip?{skip:1,d:p.d||""}:p;if(!p.skip)added++;pendingDel.push({name:f.name,sha:f.sha})}).catch(function(){})})});
+      var p=parseSMS(txt,f.name);ST.tx[f.name]=p.skip?{skip:1,d:p.d||""}:p;if(!p.skip)added++;pendingDel.push({name:f.name,sha:f.sha,content:j.content})}).catch(function(){})})});
     return chain.then(function(){
       if(fixDates())nw.push(1);
       if(!ST.trackFrom&&added)setTrackFrom()
@@ -636,7 +654,10 @@ function syncInbox(){if(!TOKEN||TRK.state==="busy")return Promise.resolve();TRK.
       else if(pendingDel.length&&!dirty&&!saving)runDeletes()})})
   .catch(function(){TRK.state="err"})}
 function runDeletes(){if(!TOKEN||!pendingDel.length)return;var list=pendingDel.splice(0,pendingDel.length),ch=Promise.resolve();
-  list.forEach(function(f){ch=ch.then(function(){return api2("/contents/"+GD.dir+"/"+encodeURIComponent(f.name),{method:"DELETE",body:{message:"imported",sha:f.sha}}).catch(function(){})})})}
+  list.forEach(function(f){ch=ch.then(function(){var nd=nameDate(f.name),ym=nd?nd.slice(0,7):"other";
+    var getC=f.content?Promise.resolve(f.content):api2("/contents/"+GD.dir+"/"+encodeURIComponent(f.name)).then(function(r){return r.ok?r.json().then(function(j){return j.content}):null});
+    return getC.then(function(c){if(!c)return;return api2("/contents/archive/"+ym+"/"+encodeURIComponent(f.name),{method:"PUT",body:{message:"archive",content:String(c).replace(/\s/g,"")}}).then(function(r){
+      if(r.ok||r.status===422)return api2("/contents/"+GD.dir+"/"+encodeURIComponent(f.name),{method:"DELETE",body:{message:"archived",sha:f.sha}})})}).catch(function(){})})})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&KEY&&TOKEN&&Date.now()-TRK.last>20000)syncInbox()});
 
 function daysIn(m){var p=m.split("-").map(Number);return new Date(p[0],p[1],0).getDate()}
@@ -754,48 +775,48 @@ function priorityLine(r){
 
 /* ================= SUMMARY ================= */
 function vSum(){
-  var S=P.S,ni=nowIdx(),r=P.rows[ni],h="";
-  var paidPct=1-r.debt/P.debt0;
-  var savEnd=P.rows[N-1].sav;
-  h+='<section class="hero"><div class="row"><div class="grow"><div class="eyebrow">'+ic("flag")+'بدون ديون</div><div class="title">'+at(S.freeAt)+'</div><div class="sub">'+(S.freeAt!=null?"خلال "+dur(S.freeAt-ni+1):"")+'</div></div>'
-   +'<div class="ring">'+ringSVG(104,10,paidPct,"#7ff0cb","rgba(255,255,255,.12)")+'<div class="c"><div><b class="num" data-count="'+R(paidPct*100)+'" data-suf="%">0%</b><span>من الديون<br>مسدد</span></div></div></div></div>'
-   +'<div class="tiles"><div class="tile"><div class="l">فائض الشهر</div><div class="v"><span class="num" data-count="'+R(Math.max(0,r.surplus))+'">0</span> <small>ريال</small></div></div>'
-   +'<div class="tile"><div class="l">الدين المتبقي</div><div class="v"><span class="num" data-count="'+R(r.debt)+'">0</span> <small>ريال</small></div></div>'
-   +'<div class="tile"><div class="l">المدخرات الحالية</div><div class="v"><span class="num" data-count="'+R(r.sav)+'">0</span> <small>ريال</small></div></div>'
-   +'<div class="tile"><div class="l">بعد 5 سنوات</div><div class="v"><span class="num" data-count="'+R(savEnd)+'">0</span> <small>ريال</small></div></div></div></section>';
-  h+=spendCard()+overWarn();
-  // this month
-  var pct=r.total?r.nDone/r.total:0;
-  h+='<div class="card mcard" data-go="mon"><div class="ic">'+ic("cal")+'</div><div style="flex:1;min-width:0"><div class="t">مدفوعات '+ml(r.m)+'</div><div class="prog small"><span class="muted">مؤكد '+r.nDone+' من '+r.total+'</span><div class="bar"><i style="width:'+pct*100+'%"></i></div></div></div><div class="go">'+ic("chev")+'</div></div>';
-  h+='<div class="tip">'+ic("star")+'<div>'+priorityLine(r)+'</div></div>';
-  // journey
-  var marI=idx(D.marriage.due),ph=[
-    {n:"المتأخرات",a:0,b:S.odAt,c:"var(--s-debt)"},
-    {n:"الزواج والطوارئ",a:(S.odAt||0)+1,b:marI,c:"var(--s-mar)"},
-    {n:"الدفعة الأخيرة",a:marI+1,b:S.blPaidAt,c:"var(--s-bl)"},
-    {n:"بناء الثروة",a:(S.blPaidAt||N-1)+1,b:N-1,c:"var(--s-inv)"}];
-  h+='<div class="card"><div class="ch"><h2>مراحل الخطة</h2></div><div class="journey">';
-  ph.forEach(function(p,j){var len=Math.max(1,(p.b==null?N-1:p.b)-p.a+1),done=Math.max(0,Math.min(1,(ni-p.a+1)/len));
-    h+='<div class="jstep"><div class="bar"><i style="width:'+done*100+'%;background:'+p.c+'"></i></div><b>'+(j+1)+'. '+p.n+'</b><span>'+(P.rows[Math.min(N-1,p.a)]?AR_S[+P.rows[Math.min(N-1,p.a)].m.slice(5)-1]+" "+P.rows[Math.min(N-1,p.a)].m.slice(2,4):"")+' – '+(p.b!=null?AR_S[+P.rows[p.b].m.slice(5)-1]+" "+P.rows[p.b].m.slice(2,4):"")+'</span></div>'});
-  h+='</div></div>';
-  // KPIs
-  var marDone=ni>=marI;
-  h+='<div class="sec"><h2>مؤشرات الخطة</h2></div><div class="kpis">'
-   +kpi("var(--s-ef)","صندوق الطوارئ",at(S.efAt),"يكتمل "+f(D.ef.target))
-   +kpi("var(--s-mar)","الزواج",marDone?"تم":f(r.b.mar),marDone?ml(D.marriage.due):"من "+f(D.marriage.target)+" · "+ml(D.marriage.due))
-   +kpi("var(--s-bl)","الدفعة الأخيرة",f(r.b.bl),"من "+f(P.car.balloon)+" · "+ml(P.balPayM))
-   +kpi("var(--s-inv)","الاستثمار بعد 5 سنوات",f(P.rows[N-1].b.inv),"يبدأ "+at(S.invAt))+'</div>';
-  // flow
-  h+='<div class="card"><div class="ch"><h2>توزيع الدخل</h2><small id="flowM"></small></div><div class="seg" id="flowSeg">'
-   +[["now","هذا الشهر"],["mar","قبل الزواج"],["post","بعد الزواج"],["free","بعد الديون"]].map(function(x){return '<button data-flow="'+x[0]+'" aria-pressed="'+(FLOW===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><div id="flow"></div></div>';
-  // chart
+  var S=P.S,ni=nowIdx(),r=P.rows[ni],cm=thisMonth(),h="";
+  var paidPct=1-r.debt/P.debt0,marI=idx(D.marriage.due);
+  // ---- month status (hero)
+  var inc=txList(cm).filter(counts),spent=sum(inc,function(t){return t.a}),budget=budgetOf(cm),rem=budget-spent,dl=daysIn(cm)-new Date().getDate()+1,tracking=txList().length>0;
+  var pct=budget?Math.min(1,spent/budget):0;
+  h+='<section class="hero dash"><div class="row"><div class="grow"><div class="eyebrow">'+ic("cal")+ml(cm)+'</div>'
+   +(tracking?'<div class="l2">المتبقي من ميزانية المعيشة</div><div class="title"><span class="num" data-count="'+R(Math.max(0,rem))+'">0</span> <small>ريال</small></div><div class="sub">'+(rem>=0?f(rem/dl)+' ريال يوميًا · '+months0(dl)+' متبقية':'تجاوز '+f(-rem)+' ريال')+'</div>'
+     :'<div class="l2">فائض الشهر المخطط</div><div class="title"><span class="num" data-count="'+R(Math.max(0,r.surplusPlan))+'">0</span> <small>ريال</small></div><div class="sub">بعد المعيشة والفواتير والأقساط</div>')+'</div>'
+   +'<div class="ring">'+ringSVG(96,9,tracking?pct:paidPct,tracking&&rem<0?"#ff9b8f":"#7ff0cb","rgba(255,255,255,.12)")+'<div class="c"><div><b class="num">'+R((tracking?pct:paidPct)*100)+'%</b><span>'+(tracking?"مصروف":"مسدد")+'</span></div></div></div></div>'
+   +'<div class="tiles t4"><div class="tile"><div class="l">الدخل</div><div class="v num">'+f(D.salary)+'</div></div><div class="tile"><div class="l">المصروف</div><div class="v num">'+f(spent)+'</div></div>'
+   +'<div class="tile"><div class="l">الالتزامات</div><div class="v num">'+f(r.insPlan+r.expPlan-budgetOf(r.m))+'</div></div><div class="tile"><div class="l">المدخرات</div><div class="v num">'+f(r.sav)+'</div></div></div></section>';
+  h+=overWarn();
+  // ---- due this month
+  var due=r.lines.filter(function(x){return x.g==="ins"||x.g==="exp"&&x.k!=="liv"}),pend=due.filter(function(x){return !x.done}),od=r.alloc.filter(function(a){return a.k.indexOf("od:")===0});
+  h+='<div class="card"><div class="ch"><h2>مستحقات '+ml(r.m)+'</h2><small>'+(pend.length?pend.length+' غير مؤكدة':'مكتملة')+'</small></div><div class="dues">'
+   +[["الفواتير الثابتة",due.filter(function(x){return x.g==="exp"})],["الأقساط",due.filter(function(x){return x.g==="ins"})],["المتأخرات",od]].filter(function(g){return g[1].length}).map(function(g){var dn=g[1].filter(function(x){return x.done}).length,all=dn===g[1].length;return '<div class="due'+(all?" ok":"")+'"><span class="dot2"></span><span class="dn">'+g[0]+' <small class="muted">'+dn+'/'+g[1].length+'</small></span><span class="num">'+f(sum(g[1],function(x){return x.done?x.act:x.plan}))+'</span></div>'}).join("")+'</div>'
+   +'<div class="dtot"><span>الإجمالي</span><span class="num">'+f(sum(due.concat(od),function(x){return x.done?x.act:x.plan}))+'</span></div>'
+   +'<button class="btn '+(pend.length?"pri":"ghost")+'" style="width:100%;margin-top:10px" data-go="mon">'+(pend.length?"تأكيد المدفوعات":"عرض الشهر")+'</button></div>';
+  // ---- spending
+  if(tracking){var by={};inc.forEach(function(t){var c=catOf(t);by[c]=(by[c]||0)+t.a});var cats=Object.keys(by).sort(function(a,b){return by[b]-by[a]});var txs=txList(cm);
+    h+='<div class="card"><div class="ch"><h2>المصروفات</h2><small>'+txs.length+' عملية</small></div>'
+     +(cats.length?'<div class="sbar">'+cats.map(function(c){return '<i style="flex-grow:'+by[c]+';background:'+CATK[c][3]+'"></i>'}).join("")+'</div><div class="sp-cats">'+cats.slice(0,5).map(function(c){return '<span><i style="background:'+CATK[c][3]+'"></i>'+CATK[c][1]+' <b class="num">'+f(by[c])+'</b></span>'}).join("")+'</div>':'')
+     +'<div class="txs">'+(txs.length?txs.slice(0,3).map(txRow).join(""):'<p class="small muted" style="margin:6px 0">لا توجد عمليات.</p>')+'</div>'
+     +'<button class="btn ghost" style="width:100%;margin-top:8px" data-go2="exp">عرض المصروفات</button></div>'}
+  else h+=spendCard();
+  // ---- progress
+  var prog=[["الديون",paidPct,f(P.debt0-r.debt)+" من "+f(P.debt0),"var(--s-debt)"],["صندوق الطوارئ",r.b.ef/D.ef.target,f(r.b.ef)+" من "+f(D.ef.target),"var(--s-ef)"],
+    [ni>=marI?"الزواج":"الزواج",ni>=marI?1:r.b.mar/D.marriage.target,ni>=marI?"مكتمل":f(r.b.mar)+" من "+f(D.marriage.target),"var(--s-mar)"],["الدفعة الأخيرة",Math.min(1,r.b.bl/P.car.balloon),f(r.b.bl)+" من "+f(P.car.balloon),"var(--s-bl)"],
+    ["صندوق المرونة",r.b.flex/FLEX.cap,f(r.b.flex)+" من "+f(FLEX.cap),"var(--s-flex)"]];
+  h+='<div class="card"><div class="ch"><h2>التقدم</h2></div><div class="progs">'+prog.map(function(p){return '<div class="pg"><div class="pgt"><span>'+p[0]+'</span><span class="num">'+R(Math.max(0,Math.min(1,p[1]))*100)+'%</span></div><div class="hbb"><i style="width:'+Math.max(0,Math.min(1,p[1]))*100+'%;background:'+p[3]+'"></i></div><small class="muted num">'+p[2]+'</small></div>'}).join("")+'</div></div>';
+  // ---- upcoming
+  var up=[];P.rows.forEach(function(rr){if(rr.i<ni)return;rr.events.forEach(function(e){if(e.k==="ins"&&!/التمويل|البطاقة/.test(e.t))return;up.push([rr,e])})});
+  h+='<div class="card"><div class="ch"><h2>المحطات القادمة</h2></div><div class="upc">'+up.slice(0,5).map(function(x){return '<div class="up" data-gom="'+x[0].m+'"><span class="ud"><b>'+AR_S[+x[0].m.slice(5)-1]+'</b>'+x[0].m.slice(0,4)+'</span><span class="ut">'+esc(x[1].t)+'</span><span class="ui">'+(x[0].i===ni?"هذا الشهر":"بعد "+months(x[0].i-ni))+'</span></div>'}).join("")+'</div>'
+   +'<div class="dtot"><span>إغلاق جميع الديون</span><span>'+at(S.freeAt)+'</span></div></div>';
+  // ---- chart
   h+='<div class="card"><div class="ch"><h2>الديون والمدخرات</h2><small>60 شهرًا</small></div><div class="lg"><span><i style="background:var(--s-debt)"></i>الدين المتبقي</span><span><i style="background:var(--s-sav)"></i>المدخرات</span></div><div class="chart" id="ch1"></div></div>';
-  // milestones
-  h+='<div class="card"><div class="ch"><h2>المحطات</h2></div><div class="tl">';
-  P.rows.forEach(function(rr){rr.events.forEach(function(e){if(e.k==="ins"&&!/التمويل|البطاقة/.test(e.t))return;h+='<div class="ev'+(rr.i<=ni?" past":"")+(e.big?" big":"")+'" data-gom="'+rr.m+'" style="cursor:pointer"><div class="d">'+ml(rr.m)+'</div><div class="t">'+esc(e.t)+'</div></div>'})});
-  h+='</div></div>';
+  // ---- flow
+  h+='<div class="card"><div class="ch"><h2>توزيع الدخل</h2><small id="flowM"></small></div><div class="seg" id="flowSeg">'
+   +[["now","الحالي"],["mar","قبل الزواج"],["post","بعد الزواج"],["free","بعد الديون"]].map(function(x){return '<button data-flow="'+x[0]+'" aria-pressed="'+(FLOW===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><div id="flow"></div></div>';
   return h;
 }
+function months0(n){return n===1?"يوم":n===2?"يومان":n<=10?n+" أيام":n+" يومًا"}
 function kpi(c,l,v,s){return '<div class="kpi"><div class="l"><span class="dot" style="background:'+c+'"></span>'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
 function flowRow(){var S=P.S,marI=idx(D.marriage.due);
   var i=FLOW==="now"?nowIdx():FLOW==="mar"?Math.min(N-1,(S.odAt||0)+2):FLOW==="post"?Math.min(N-1,marI+2):Math.min(N-1,(S.blPaidAt||N-2)+1);return P.rows[i]}
@@ -1125,7 +1146,7 @@ function dots(){Array.prototype.forEach.call(document.querySelectorAll("#dots i"
 function press(k){if(k==="del")pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;dots();if(pin.length===4)tryPin()}
 function tryPin(){busy=true;var msg=$("#lockMsg");msg.className="";msg.textContent="جارٍ الفتح…";
   derive(pin).then(function(key){return dec(key,ENC.iv,ENC.ct).then(function(d){KEY=key;BASE=d;PINV=pin;return deriveSalt(pin,SSALT).then(function(k2){SKEY=k2})})}).then(loadST).then(function(){
-    applyTheme();$("#lock").hidden=true;$("#app").hidden=false;recompute();CUR=P.rows[nowIdx()].m;render();setSaved(cloud);syncInbox();var asked=null;try{asked=localStorage.getItem("khutati-gh-asked")}catch(e){}if(!TOKEN&&!asked){try{localStorage.setItem("khutati-gh-asked","1")}catch(e){}setTimeout(ghSheet,600)}})
+    applyTheme();$("#lock").hidden=true;$("#app").hidden=false;recompute();CUR=P.rows[nowIdx()].m;render();setSaved(cloud);syncInbox();setTimeout(recoverHistory,2500);var asked=null;try{asked=localStorage.getItem("khutati-gh-asked")}catch(e){}if(!TOKEN&&!asked){try{localStorage.setItem("khutati-gh-asked","1")}catch(e){}setTimeout(ghSheet,600)}})
   .catch(function(){pin="";dots();msg.className="err";msg.textContent="الرقم غير صحيح";var d=$("#dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")})
   .then(function(){busy=false})}
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
