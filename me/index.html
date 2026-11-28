@@ -69,13 +69,13 @@ header.top h1{font-size:19px;font-weight:700}
 .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
 
 /* ===== bottom nav ===== */
-nav.tabs{position:fixed;z-index:30;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));
-  background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:saturate(1.5) blur(18px);-webkit-backdrop-filter:saturate(1.5) blur(18px);
-  border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 40px -12px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(6,1fr);padding:6px}
+nav.tabs{position:fixed;z-index:30;left:0;right:0;bottom:0;
+  background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(6,1fr);
+  padding:6px max(8px,calc((100% - 560px)/2)) calc(6px + env(safe-area-inset-bottom,0px))}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;border-radius:16px;font-size:11px;white-space:nowrap;color:var(--muted);transition:color .2s,background .2s}
 nav.tabs button svg.i{width:22px;height:22px}
 nav.tabs button[aria-selected="true"]{color:var(--brand);background:var(--brand-soft);font-weight:600}
-main{padding:16px 0 calc(110px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+main,main.wrap{padding-top:16px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
 main.anim>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 main.anim>*:nth-child(2){animation-delay:.04s}main.anim>*:nth-child(3){animation-delay:.08s}main.anim>*:nth-child(4){animation-delay:.12s}main.anim>*:nth-child(5){animation-delay:.16s}main.anim>*:nth-child(n+6){animation-delay:.2s}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -350,7 +350,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .todo .ck{width:34px;height:34px;border-radius:10px}
 .todo.done span{text-decoration:line-through;color:var(--muted)}
 ul.plain{margin:0;padding-inline-start:18px}ul.plain li{margin:5px 0}
-.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:rise .25s both;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:rise .25s both;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:70}
 @media (min-width:700px){.fgrid{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
@@ -381,7 +381,7 @@ ul.plain{margin:0;padding-inline-start:18px}ul.plain li{margin:5px 0}
 
 <script>
 "use strict";
-var ENC={"salt":"d568crTykusFBGV2ta0n2w==","iv":"+/C6GfuMdwZe5SQt","iter":600000,"ct":"1+7ppHlXZ8Fo+RS9P7kH9kPSmY4VFK+z87FpnCawmuFGpcE29RRUy385P9NQW+wWW2ZEv9hkIhAJL64lh39K99jxZesP7BC2l93icnZE6KIGDtYRdkY5lDmdEkO+Jd5wRAsYjF5K5Z9/q5Hhge2TnZtUG7zyJRwb7M+AbpnDkzfd/9NLjO/rR3vk10CMhxj7kXxvVAg7jy86lYGYYhL4Nu0NnjvTVDgSF8OQpMpN3/k0R7xp3KLoq2Hj2VspqhInd8wK9pRDx3kjge0OteafPjV48mgZXgQqRxyE8AusFJz1ds6IyvLhczUk/eMrCZg2PfnPVeeQ5dxToKZkyc0Fc6zNr92DXzbQzwhOfcp3WyHwM2sOePxlkoEFDrqOud0eM99v6gOci2cx+wxB82cgyyAGIvNEyQbzYKa072sBxHPIH1WWpArauCySHY5VuZOmU8p9DNPhbHZ22YR2o43q3pgJqQ6wcfuu8rqbUOFaVDj3mRpI1ossDY2hLQbfIknUeaj2WF/ORhX6aG+C920R3UA6IiqJtqz3vP6GZjBKC6byda5botudX0rri8qUCnRHL2bgQAYreBQpSKgAiuynLqDQhSWj1q9Vqps9SyGXA+mTxSMqCTMv5F7/PBfMZvio/ESQFD23h3lnxldi6f75+c7hSVvEPajoZp1NtcU0Ju5QAbTneDsvZcr7sChwhWbIuXnBNUxoZlRRaTv5QMeajtdTYmAHnKbayPVE0kr0pYIKKaLx3wmp7tmJIFYs3j/exqALwe3LuOZ7i0pN5eqMO+wGJkXq97V6s1Ir8pxtnp8TzDSVyhOTCnZtUzHfng5MltjRP14Dc7x6aq9XZt+oCfxiMWi9FaWkCOD5gqCw9TW7e97RP7KMbEkEb6WiGlbDAHU9uAOPH/EpcompaWvgno4x+b9TU/8/WXbte1+KqPM0hQpSQEfAS3PvDmg91fzLassevNTWUHXiYOq3xhZeAI9r2qqbD+C6KnA57pQYo7HN5gCnXCtc6xny8S6K737O7s8LTgRD2ubbPZ0Q9SvxRFEZ4HcrIoH+xdXMWspEqwTIyARJopwF1uJlWMRR0dYbrESgbp3/j6cVdYeRmwDVe6Im6fNF/iRDdbIvVfIgYl0W4dS+Qyml25ZZd3M+puQM2DjrTjJKu+l3WfT3uLdk+CjsZjmTBzJFNETliOi5DjXlT1Pzvy44xDNfq/3HFnwoqBYm3ICollsKm93OztGAaOlILUa29VmFE4S3nvWJGqMvfHyS7kFvBgpYI3tAzn1WwJ0WP8/MG2jfZIZPzQdh7EaajXh/CSYnkkOU5gfKIYUXb9BHZZgtlesLeGBcBmGOuz3PU4KdWqUS17W2njB83OEfSyPaWRk9comW4fBCF1qSqnZp1YDNdJAwZv4="};
+var ENC={"salt":"hlzz+zqfQbPNRW3YwU40mw==","iv":"DEVyXSwpcWACquHx","iter":600000,"ct":"n7ZYohxxMmhG2EPGbA4UTmjvOkYqfUqDXk7CfSOF4q4+KHGd+BM5ZeON66bBl+4S2FnXPsK74/rkRRdgXEVxn07FhuwWv6JFrYqPivp7cS5obH0vC9txowviY9hdd0V7G5FjvXHwoyFXLYva0J9w0nh0alS30Y8Nj3RbAe/DhJ+Viw3TSWpYKo8uoRSnPV9CQuiuJOrh9xDeE2Bn26iw59wXCYLk7WaVjvK/pRtoXzxS5+Yjq9ifM0vMwtn9RfkPItEkW3haxOVSxBvbrJC1MsgZQYbdgAyuPKdF/MhpLgKBF5fPkkPu/sVkV/pc9P2+IfATSkPP1M+4li0tRQRIfnEhuZLVyE3h1KeXfubAUEw89As014iIFJVJrz0am9P0IG6ss6gLPS30wGiyG5OvI5pXp54ocEI6bcB10+1vhDO5uCLYfl9wUdQHmt6MLHQ0M114tJc/COEDYKe4wSwD8wUOJMzJpg0nJWQ3+e+V7hj+ht/bvAC+mpqZkgq/YLYx7z1D+TddT7e2pIDXJoFuAN8xBbe8JwOBxtSIQEtOmHkAAQTVzZQcTeYp2HA28CSDIXmKU5AgoODhuSIZUf43Xtqt+Cmo7b5VZYkN95ULGt421KZhYgqLQ0kAALJz52h3p5UGaWCEAlXsOwOXSnmz2ysj8nxd9jfKVpWsE4qwu0cDymtiCnN2PJ1OGEFILZJLG5hzkgXdq+b6rH1WSr3Gi39Nyuz+3+7WSeR7SpvzNXbnmlezl9Jr98/R4hK4kTMyzMdGPILYZ6ssBcG0zP3R1TrNOWCIfm51iew23Ciwc296tl52w56HJnTUTkyeOGAb51bDPnwmRitd3ogXW1ij1V2PpnKOYSihwtYMhgVuf/e6PO5EcsfgG2owbSp1t5q2JNwhydETB9761VNiExw4dv52cgkaG26MAeMHBEaJrdCAOYISwpXyYpUPX8zkml+xb5sZhd0KVeVf4B/WstchcoT4wq+Mc2Ndt+nXsFPiwDEfZxr58i9ThCrveIDlrjmczXpqKFQcC/EomkUI/eChURa8j+1k9poPBrpSp3XBSNEYabLpkYT9WHT1Fbb9F50AwyQFGoJxgCUmXLyjJQWm3B7YDepELSkswp+T0K8GlS/wB3CJlRLYZB6RSHLX4dvRSF5KYFOc1x/q7I65Mf3I921dceIL1QLAM8gFf/2+Mc1DMPp+jcdM3pi9mik0XbHY1AOgrHYSL60jdbSJfM+rCmtv1sKAjLh/iT+G6JpxO7MCqWRB4gIFevAUoBhG9YUUFDZEF97uGvwQHKvF2ZTImgif5Dtubr3I21FQSrKz6SqcqlPNztSy69nHBEho3RQo05nb85mM4KWYbbSjgith+Pkf5hPbpsWfPYSRmc9NdY+bFkPENZs4cHRD/JHvnwkgSzmqyYBeYVZ5PPXO2dseaAKxC+Bvw9s9WG5ubUJsqEv9GPK6KCZapxlcNGVHMReBaAAN2Tux1T32XpPw2sATwflMn16t7OpRt5teuz0O+fmp02++uV7In+A4NxAjSzAo0VpfDN3rLj4bEMtvNDa8VLMJBmiDFoDucY0Jm4Wcy31/D5WyR/7HscK4krYCEBGB6Vqp0/rj3AB7k8n2mrXyKP71eCyhwkPdW941RjBfAV4UsqzQTwuylt3Oji1pC1YJBjXsiQd/XKPtLJgHKDBZVWFXmSuILB0GfXYCjXhGNb7AdSwrGpdv5soICccAL2zWELTpvWvkI0srEnviXMxyhgaNg19M9s+xZUAe+Ueb3AWE+EqoQ5huojIbeL+P1OYiQNUao3El0FPfE6iHpjVPgVwpiXbr9Dnb5Q3lMtAD18eHWlKici5/zPqJIFCJEiPrJcQJMnQmL1NJ4ElDjP7tp4xCa4iaay+C9krbyKXc9qdu9ixERGL0hVmreWBJsaC0XRwjtYUc"};
 var LS="khutati-me-v2",LS_OLD="khutati-me-v1";
 var AR_M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 var AR_S=["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"];
@@ -705,26 +705,29 @@ var EXPM=null,FILT={cat:null,bank:null};
 var BANKS={b:["برق","#6a4ce2"],r:["الراجحي","#0a6dc2"],m:["نقدي","#8a6a3a"],o:["أخرى","#8a9d95"]};
 function bankOf(t){return BANKS[t.s]||BANKS.o}
 function expMonths(){var o={},cm=thisMonth();o[cm]=1;txList().forEach(function(t){o[t.d.slice(0,7)]=1});return Object.keys(o).sort()}
-function budgetOf(m){if(m<D.start)return D.living;var l=rowOf(m).lines.filter(function(x){return x.k==="liv"})[0];return l?l.plan:D.living}
+function budgetOf(m){if(m<D.start)return 0;var l=rowOf(m).lines.filter(function(x){return x.k==="liv"})[0];return l?l.plan:D.living}
 function dayBars(m,inc,budget){var n=daysIn(m),by=new Array(n).fill(0);inc.forEach(function(t){by[+t.d.slice(8,10)-1]+=t.a});
-  var mx=Math.max.apply(null,by.concat([budget/n*1.6])),W=360,H=130,bw=W/n,pace=budget/n,today=m===thisMonth()?new Date().getDate():n+1,s="";
-  by.forEach(function(v,i){var h=v/mx*(H-18),x=W-(i+1)*bw;s+='<rect x="'+(x+bw*0.18).toFixed(1)+'" y="'+(H-14-h).toFixed(1)+'" width="'+(bw*0.64).toFixed(1)+'" height="'+Math.max(v>0?2:0,h).toFixed(1)+'" rx="2" fill="'+(v>pace*1.5?"var(--warn)":"var(--brand)")+'" opacity="'+(i+1>today?0.25:1)+'"><title>'+(i+1)+': '+f(v)+'</title></rect>';
+  var mx=Math.max.apply(null,by.concat([budget/n*1.6,50])),W=360,H=130,bw=W/n,pace=budget/n,today=m===thisMonth()?new Date().getDate():n+1,s="";
+  by.forEach(function(v,i){var h=v/mx*(H-18),x=W-(i+1)*bw;s+='<rect x="'+(x+bw*0.18).toFixed(1)+'" y="'+(H-14-h).toFixed(1)+'" width="'+(bw*0.64).toFixed(1)+'" height="'+Math.max(v>0?2:0,h).toFixed(1)+'" rx="2" fill="'+(pace&&v>pace*1.5?"var(--warn)":"var(--brand)")+'" opacity="'+(i+1>today?0.25:1)+'"><title>'+(i+1)+': '+f(v)+'</title></rect>';
     if((i+1)%5===0||i===0)s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-2)+'" font-size="9" text-anchor="middle" fill="var(--muted)">'+(i+1)+'</text>'});
-  var py=H-14-pace/mx*(H-18);s+='<line x1="0" x2="'+W+'" y1="'+py.toFixed(1)+'" y2="'+py.toFixed(1)+'" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/>';
-  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="الصرف اليومي">'+s+'</svg><div class="small muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>المعدل اليومي المخطط '+f(pace)+'</span></div>'}
+  var py=H-14-pace/mx*(H-18);if(pace)s+='<line x1="0" x2="'+W+'" y1="'+py.toFixed(1)+'" y2="'+py.toFixed(1)+'" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="الصرف اليومي">'+s+'</svg><div class="small muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>'+(budget?'المعدل اليومي المخطط '+f(pace):'')+'</span></div>'}
 function vExp(){
   var ms=expMonths();if(!EXPM||ms.indexOf(EXPM)<0)EXPM=thisMonth();var m=EXPM,mi=ms.indexOf(m),h="";
   var all=txList(m),inc=all.filter(counts),budget=budgetOf(m),spent=sum(inc,function(t){return t.a});
-  var prev=ms[mi-1]?sum(txList(ms[mi-1]).filter(counts),function(t){return t.a}):null;
+  var prev=ms[mi-1]&&ms[mi-1]>=D.start?sum(txList(ms[mi-1]).filter(counts),function(t){return t.a}):null;
   var isNow=m===thisMonth(),days=isNow?new Date().getDate():daysIn(m),rem=budget-spent;
   h+='<div class="mhead"><button class="nav" data-em="-1" aria-label="الشهر السابق"'+(mi<=0?" disabled":"")+'>'+ic("chevr")+'</button><div class="mid"><b>مصروفات '+ml(m)+'</b><span>'+ops(all.length)+'</span></div><button class="nav" data-em="1" aria-label="الشهر التالي"'+(mi>=ms.length-1?" disabled":"")+'>'+ic("chev")+'</button></div>';
   if(!txList().length){h+=spendCard();return h}
+  if(m<D.start){h+='<section class="hero" style="margin-top:12px"><div class="eyebrow">'+ic("bag")+'مصروفات الشهر</div><div class="title"><span class="num" data-count="'+R(spent)+'">0</span> <span style="font-size:16px;opacity:.7">ريال</span></div><div class="sub">خارج نطاق الخطة · تبدأ الخطة في '+ml(D.start)+'</div>'
+   +'<div class="tiles"><div class="tile"><div class="l">عدد العمليات</div><div class="v num">'+inc.length+'</div></div><div class="tile"><div class="l">المتوسط اليومي</div><div class="v num">'+f(spent/Math.max(1,days))+'</div></div></div></section>'}
+  else{
   var st=spent>budget?"bad":isNow&&spent/budget>days/daysIn(m)+0.08?"warn":"ok";
   h+='<section class="hero" style="margin-top:12px"><div class="eyebrow">'+ic("bag")+'ميزانية المعيشة</div><div class="title"><span class="num" data-count="'+R(spent)+'">0</span> <span style="font-size:16px;opacity:.7">/ '+f(budget)+'</span></div>'
    +'<div class="sp-bar '+st+'" style="background:rgba(255,255,255,.14)"><i style="width:'+Math.min(100,spent/budget*100)+'%"></i>'+(isNow?'<em style="inset-inline-start:'+days/daysIn(m)*100+'%;background:#fff"></em>':'')+'</div>'
    +(isNow?'':'<div class="sub">'+(rem>=0?'وفر '+f(rem)+' · حُوِّل إلى صندوق المرونة':'تجاوز '+f(-rem)+' · يُغطّى من صندوق المرونة')+'</div>')
    +'<div class="tiles"><div class="tile"><div class="l">'+(rem>=0?"المتبقي":"التجاوز")+'</div><div class="v num">'+f(Math.abs(rem))+'</div></div><div class="tile"><div class="l">'+(isNow?"المتاح يوميًا":"المتوسط اليومي")+'</div><div class="v num">'+f(isNow?Math.max(0,rem)/(daysIn(m)-days+1):spent/Math.max(1,days))+'</div></div>'
-   +'<div class="tile"><div class="l">عدد العمليات</div><div class="v num">'+inc.length+'</div></div><div class="tile"><div class="l">مقارنة بالشهر السابق</div><div class="v num">'+(prev?((spent>=prev?"+":"")+R((spent-prev)/prev*100)+"%"):"—")+'</div></div></div></section>';
+   +'<div class="tile"><div class="l">عدد العمليات</div><div class="v num">'+inc.length+'</div></div><div class="tile"><div class="l">مقارنة بالشهر السابق</div><div class="v num">'+(prev?((spent>=prev?"+":"")+R((spent-prev)/prev*100)+"%"):"—")+'</div></div></div></section>'}
   // categories
   var by={},cnt={};inc.forEach(function(t){var c=catOf(t);by[c]=(by[c]||0)+t.a;cnt[c]=(cnt[c]||0)+1});var cats=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
   var mxc=cats.length?by[cats[0]]:1;
@@ -758,7 +761,7 @@ function csvRow(a){return a.map(function(v){v=String(v==null?"":v);return /[",\n
 function expCSV(m){var rows=[["التاريخ","الوقت","الجهة","الفئة","الحساب","المبلغ","من ميزانية المعيشة"]];txList(m).slice().reverse().forEach(function(t){rows.push([t.d.slice(0,10),t.d.slice(11,16),t.m,CATK[catOf(t)][1],bankOf(t)[0],t.a,counts(t)?"نعم":"لا"])});
   download("masrouf-"+(m||"all")+".csv","﻿"+rows.map(csvRow).join("\n"),"text/csv;charset=utf-8")}
 function expJSON(){var ms=expMonths(),out={type:"khutati-spending",exported:new Date().toISOString(),currency:"SAR",plan:{salary:D.salary,livingBudget:D.living,fixedBills:D.fixed,flexFund:FLEX},
-  months:ms.map(function(m){var inc=txList(m).filter(counts),by={};inc.forEach(function(t){var c=CATK[catOf(t)][1];by[c]=R((by[c]||0)+t.a)});return {month:m,budget:budgetOf(m),spent:R(sum(inc,function(t){return t.a})),byCategory:by}}),
+  months:ms.map(function(m){var inc=txList(m).filter(counts),by={};inc.forEach(function(t){var c=CATK[catOf(t)][1];by[c]=R((by[c]||0)+t.a)});return {month:m,inPlan:m>=D.start,budget:m>=D.start?budgetOf(m):null,spent:R(sum(inc,function(t){return t.a})),byCategory:by}}),
   transactions:txList().slice().reverse().map(function(t){return {date:t.d,merchant:t.m,category:CATK[catOf(t)][1],bank:bankOf(t)[0],amount:t.a,countsTowardBudget:counts(t)}})};
   download("masrouf-tahlil-"+stamp()+".json",JSON.stringify(out,null,1),"application/json")}
 
@@ -781,12 +784,12 @@ function priorityLine(r){
 
 /* ================= SUMMARY ================= */
 function vSum(){
-  var S=P.S,ni=nowIdx(),r=P.rows[ni],cm=thisMonth(),h="";
+  var S=P.S,ni=nowIdx(),r=P.rows[ni],cm=thisMonth(),h="",pre=cm<D.start;if(pre)cm=D.start;
   var AD0=actualDebt(),marI=idx(D.marriage.due);
   // ---- month status (hero)
-  var inc=txList(cm).filter(counts),spent=sum(inc,function(t){return t.a}),budget=budgetOf(cm),rem=budget-spent,dl=daysIn(cm)-new Date().getDate()+1,tracking=txList().length>0;
+  var inc=txList(cm).filter(counts),spent=sum(inc,function(t){return t.a}),budget=budgetOf(cm),rem=budget-spent,dl=pre?daysIn(cm):daysIn(cm)-new Date().getDate()+1,tracking=txList().length>0;
   var pct=budget?Math.min(1,spent/budget):0;
-  h+='<section class="hero dash"><div class="row"><div class="grow"><div class="eyebrow">'+ic("cal")+ml(cm)+'</div>'
+  h+='<section class="hero dash"><div class="row"><div class="grow"><div class="eyebrow">'+ic("cal")+(pre?'بداية الخطة · ':'')+ml(cm)+'</div>'
    +(tracking?'<div class="l2">المتبقي من ميزانية المعيشة</div><div class="title"><span class="num" data-count="'+R(Math.max(0,rem))+'">0</span> <small>ريال</small></div><div class="sub">'+(rem>=0?f(rem/dl)+' ريال يوميًا · '+months0(dl)+' متبقية':'تجاوز '+f(-rem)+' ريال')+'</div>'
      :'<div class="l2">فائض الشهر المخطط</div><div class="title"><span class="num" data-count="'+R(Math.max(0,r.surplusPlan))+'">0</span> <small>ريال</small></div><div class="sub">بعد المعيشة والفواتير والأقساط</div>')+'</div>'
    +'<div class="ring">'+ringSVG(96,9,tracking?pct:AD0.pct,tracking&&rem<0?"#ff9b8f":"#7ff0cb","rgba(255,255,255,.12)")+'<div class="c"><div><b class="num">'+R((tracking?pct:AD0.pct)*100)+'%</b><span>'+(tracking?"مصروف":"مسدد")+'</span></div></div></div></div>'
