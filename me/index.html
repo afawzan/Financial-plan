@@ -63,7 +63,7 @@ header.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
 .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,var(--hero3),var(--hero1));color:#7ff0cb;box-shadow:0 4px 14px -4px var(--glow)}
 .logo svg{width:20px;height:20px}
 header.top h1{font-size:19px;font-weight:700}
-.saved{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-inline-start:auto}
+.saved{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-inline-start:auto;padding:6px 8px;border-radius:10px}.saved:active{background:var(--sunk)}
 .saved i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--good-soft)}
 .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
 
@@ -320,7 +320,7 @@ ul.plain{margin:0;padding-inline-start:18px}ul.plain li{margin:5px 0}
 <header class="top"><div class="wrap">
   <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M4 19h16M6 16V10M10 16V7M14 16v-5M18 16V4"/></svg></div>
   <h1>خطتي</h1>
-  <div class="saved"><i></i><span>محفوظ ومشفّر</span></div>
+  <button class="saved" id="savedBtn"><i></i><span>جاري الاتصال…</span></button>
   <button class="ib" id="menuBtn" aria-label="القائمة"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button>
 </div></header>
 <main class="wrap" id="main"></main>
@@ -333,7 +333,7 @@ ul.plain{margin:0;padding-inline-start:18px}ul.plain li{margin:5px 0}
 
 <script>
 "use strict";
-var ENC={"salt":"ayHjd0MJA6C+DYcv0yTtyg==","iv":"mLg9B6tGz/0lzgSe","iter":600000,"ct":"1AoEgYjAKWhE5Z2AM5DRzgV6Z3BECAvm8GyhvjR2J62H5atDJfRaYRPbBCzsVfb8nDqulRxWuJMjCbC7XIiM2dUwOXjtseQ4dTMUlwaicOSaO9Ipf+1EOy/sziWyX5m5PKXIu573fKi8gqJN5N4Fmm1zSogjvNCusMGVwwsrv+F4/gyM0g8xTvx6FJmHAtWTQ8QJPxBNo3Js7pjNL2ptDpfAqacEiuMPY5BFWfYEyOZajRscaXEfUG4en4WwvFoo9Y1TdXHj4rV1FGO0Y4DiLu9fl9jLEl1EnR+Dk5OWv8GsV8AnBnODKBxQRlj2G0vBq4jH5GMGT5hvhSrrB8PUG3QtKORCXPi01ronauPOWOpbvjr7VtGVDGBYpf2GPmr7Xdyvmia9Mcg2F7bA0uD0vW5K6WHMYxaTeAxmd5HuGMn7X89goWgbvqGxtb5/2umxHd+mJIom3vvz7JIhW/msNMTn13dgkwNDDKz474890XK7MsKIFVwCPRg+b95mHrLgZ/kE3Q5ja9wcngZDsxpHZ8UJDlhFpaT9f78/eV6aVzhFCz70gtfo/58KVEBos/EoyKElnyqswNATTmcgWqSRQF6Ao5AP2FL0kUCcsF5zqd6Fl6QkHbxC2k+cyxfFlOiuSs4nE2kUFzH/EM7hdaBKOB1sA2PqyNLWHjten7AU9OFv4hcJAAydLxXMRlZvRo9s7uppPoruDtvEt5QG/dqc+fgV9y8ZwTiiRwfEvAuomVtrS0iWWwk9uwl4f1f5+s3yGdXjhrKridfYjtMbTSidWA0WZHiTxHgt4r9BFYT7QtLTmOWQqjr7cY4g3+gHzuYQc6xp+r8YrMkdWJM9pA0UF6Eosmw6Pb938ShmQzckP2Y5FF/qm08JERR/m7ion6ZHQgiXVQdPWCSyhtmo0oagOJyeXh8bnAQztQRiGzexAIP1xbRbtoXmMq6g3aQ/1aRIUcU4u5SN8C/4q8nG+TfcWLgI64VcbjYCYXEx3dZU6DmDddzp8QLUFWotx0Qcr6OXZ0K0BTWpZA33cZgoqETBDO0ELctP/d7f61FGETZZYoP+A4trlwSM8rNwaVOF5oeIozpjq6cEE+PwYUgzqrfijRC8bc1G2jVZXgGLrn/r7SWzaUogoz2+/9xRblHY1M9hfNZFshcnH3RXKXdg2eHy7Xq3PvdEiy0awipsHNURn3Y5XTuS6MjaEEgyL5fqFeQc8q9v9lGSjHUAOnnQdTObeDdnU/tRB4q/QhiIEtgLiHl8JT9D63VwekCeYH8I3RcSaD6fgldLl28sbGw5txXIEM1LLCvc8ezrxbRrrvKsse0g7/DW3KgjjA=="};
+var ENC={"salt":"CdcSs3WkfahvY47+5yFl7Q==","iv":"9j2/+tl0ar4QxZsz","iter":600000,"ct":"6FGJ8c/HEkkhsJ1sX7iegahBw26jErFfPbYCZEGYsBPJmG0G+J2IFAmZM/MMpZjELVl41fAlbJBMxuj1PX3rg/hsl0BNbJ6WBGt6un8sTR0lew+13VDB/tRfk+SSdIyi5NHqyfqOrLjj+qQW3KEe5gEEXMdxud0PmsLBRFOAZc7okenqNRF3kgdPBWMi1i4ClDhquq5HBl29NToDco0j40x1LA7/meS/7xUCB4Cvqm1S0QhKvDqm5Vw3t4uM8TG9N1jOMl1ZUsENhIJzboeoZ0Jrzau2o/CIBzWaoYQvd/T/I+2HmSLuY12P0Phe/kJoIRlLgdD0yjBccJK7+nrjgyG/KN+oYp1W1Q7bKh+wcRCSaoGY6RjAUN39N12N6uyMl+5EqZ+aMVQ5EY1q7jKTbd7Cb1slROVYsMk0rOr4LAUUqKt7JrEBClB2eH9Bgz1QSu+cEKUUzPLmoBADjUMdq3tZ9eQ8xKWhEBtiY7N1V4wA+bNYwkresU/aM1TwOy0V7esxR8suAcLEkw/mYEiawg3yIM4guyXXpnrQ/gNBBFOm1BNT3JOV4wnapUtgoscWX8PkG4VEFH2bL8Bxni1eu/Zc/T9ErxSCtoaTjlVM+RjQOiAMiDnBz5v4DNhbSMhLIMxyKwxlPUFvWc+CnfxorD3d5Vvo0G2IpdkiJqHieTR43n9566uvCIBspxD2gG/C5RzSByMbTel60y5LOStFtb9nFCHIjAgRRZWopDsIo3ddWdZmnEJNB0m70fAEKD+adkOrLxFv4vBPWwWqpBSqY4+7RwEGRpcqxqQ8nG5lusbnDGDfXNn0Pi9E/XS+LYhZ/d1XyPVMIWAqDOaD63bbxfC09NaOWefBnBoyBP0GJhxSEgzJNfzoGK6Gi17u+rTRP4AirOttV91WBM+h0FJ1NXhbA3jZwPh0hIRfyRM7c1fUFUpJNX+bBH5KTAUX/Qtx4QfT4bigUhFHcRi7+3CD1LgjoX7mQwxeyephEGwDeOW9orihVYb//TGfhwyR+Rm3qZdFqNsFDmazI8JRriLbb7pnykjyALulqLndq2SBRQpjrTKYD5ESv5/xwQKIH8n5dQG+2xYzQ06iENWDokZovOVLqlu9cyV4Q6VbYfoZpuxZVsam/GMrgTLMmMtpi08xZpz6HrZbSBt3y4AjU6KYMKltImqxM/+P7T0aweSLuAwdIR9HqfNEy1GQvhp4jjCvs+0GLmv05VV4CEuLs0QoTpxK1L5AHgzcIwXy1xGS7zh+IkStLXSBRl3SULsmQL/z11aeHXHWhKAt3PfuXItiRAhHnu82Y796fymX1fJQFrdGXeUCnns1BA=="};
 var LS="khutati-me-v2",LS_OLD="khutati-me-v1";
 var AR_M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 var AR_S=["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"];
@@ -397,14 +397,45 @@ function tob64(u){var s="";u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=Str
 function derive(pin){var e=new TextEncoder();return crypto.subtle.importKey("raw",e.encode(pin),"PBKDF2",false,["deriveKey"]).then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(ENC.salt),iterations:ENC.iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])})}
 function dec(key,iv,ct){return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(iv)},key,b64(ct)).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
 function encObj(o){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},KEY,new TextEncoder().encode(JSON.stringify(o))).then(function(ct){return {app:"khutati-me",iv:tob64(iv),ct:tob64(ct)}})}
-function saveST(){if(!KEY)return;encObj(ST).then(function(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}})}
+/* ---- GitHub sync: encrypted state lives in the repo on branch "data" (not the Pages branch) ---- */
+var GH={owner:"afawzan",repo:"Financial-plan",branch:"data",path:"state/me.json"},LS_TOK="khutati-me-tok";
+var TOKEN=null,SHA=null,saving=false,dirty=false,saveT=null,cloud="wait";
+function api(path,opt){opt=opt||{};var hd={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};if(TOKEN)hd.Authorization="Bearer "+TOKEN;if(opt.body)hd["Content-Type"]="application/json";
+  return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+path,{method:opt.method||"GET",headers:hd,body:opt.body?JSON.stringify(opt.body):undefined,cache:"no-store"})}
+function utf8b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64utf8(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,""))))}
+function setSaved(s){cloud=s;var el=document.querySelector(".saved");if(!el)return;var m={ok:["محفوظ في GitHub","var(--good)"],busy:["جاري الحفظ…","var(--warn)"],local:["على الجهاز فقط، اربط GitHub","var(--warn)"],ro:["مقروء من GitHub، اربط للحفظ","var(--warn)"],err:["تعذّر الحفظ، يعيد المحاولة","var(--bad)"],auth:["المفتاح غير صالح","var(--bad)"],wait:["جاري الاتصال…","var(--muted)"]}[s];el.querySelector("span").textContent=m[0];el.querySelector("i").style.background=m[1]}
+function saveST(){if(!KEY)return;ST.at=Date.now();encObj(ST).then(function(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}});
+  if(!TOKEN){setSaved(cloud==="ro"?"ro":"local");return}dirty=true;setSaved("busy");clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+function ensureBranch(){return api("/git/ref/heads/"+GH.branch).then(function(r){if(r.ok)return true;if(r.status!==404)throw {s:r.status};
+  return api("/git/ref/heads/main").then(function(r2){if(!r2.ok)throw {s:r2.status};return r2.json()}).then(function(j){return api("/git/refs",{method:"POST",body:{ref:"refs/heads/"+GH.branch,sha:j.object.sha}})}).then(function(r3){if(!r3.ok&&r3.status!==422)throw {s:r3.status};return true})})}
+function remoteGet(){return api("/contents/"+GH.path+"?ref="+GH.branch).then(function(r){if(r.status===404)return null;if(!r.ok)throw {s:r.status};return r.json()}).then(function(j){if(!j)return null;SHA=j.sha;return JSON.parse(b64utf8(j.content))})}
+function flush(retry){if(saving||!dirty||!TOKEN)return;saving=true;dirty=false;
+  encObj(ST).then(function(o){o.at=ST.at;var body={message:"Update plan ("+new Date().toISOString().slice(0,16).replace("T"," ")+")",content:utf8b64(JSON.stringify(o)),branch:GH.branch};if(SHA)body.sha=SHA;
+    return api("/contents/"+GH.path,{method:"PUT",body:body})}).then(function(r){
+      if(r.ok)return r.json().then(function(j){SHA=j.content.sha;saving=false;if(dirty)flush();else setSaved("ok")});
+      saving=false;dirty=true;
+      if(r.status===401||r.status===403){setSaved("auth");return}
+      if(r.status===404&&!retry){return ensureBranch().then(function(){flush(1)})}
+      if((r.status===409||r.status===422)&&!retry){return api("/contents/"+GH.path+"?ref="+GH.branch).then(function(x){return x.ok?x.json():null}).then(function(j){SHA=j?j.sha:null;flush(1)})}
+      setSaved("err");setTimeout(function(){flush()},5000)})
+  .catch(function(){saving=false;dirty=true;setSaved("err");setTimeout(function(){flush()},5000)})}
+window.addEventListener("pagehide",function(){if(dirty)flush()});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&dirty)flush()});
+function loadToken(){try{var raw=localStorage.getItem(LS_TOK);if(!raw)return Promise.resolve();var o=JSON.parse(raw);return dec(KEY,o.iv,o.ct).then(function(t){TOKEN=t&&t.t||null}).catch(function(){})}catch(e){return Promise.resolve()}}
+function saveToken(t){TOKEN=t;if(!t){try{localStorage.removeItem(LS_TOK)}catch(e){}return Promise.resolve()}return encObj({t:t}).then(function(o){try{localStorage.setItem(LS_TOK,JSON.stringify(o))}catch(e){}})}
 function adoptST(s){if(!s||typeof s!=="object")return;
   ST.paid=s.paid&&typeof s.paid==="object"?s.paid:{};ST.extra=+s.extra||0;ST.cfg=s.cfg&&typeof s.cfg==="object"?s.cfg:{};
-  ST.todo=s.todo&&typeof s.todo==="object"?s.todo:(ST.paid._todo||{});delete ST.paid._todo;ST.theme=s.theme||"auto";
+  ST.todo=s.todo&&typeof s.todo==="object"?s.todo:(ST.paid._todo||{});delete ST.paid._todo;ST.theme=s.theme||"auto";ST.at=+s.at||0;
   // migrate v1 keys ok:fx0 -> amounts
   Object.keys(ST.paid).forEach(function(m){var pc=ST.paid[m];Object.keys(pc).forEach(function(k){if(k.indexOf("ok:")===0){delete pc[k]}})})}
-function loadST(){var raw=null;try{raw=localStorage.getItem(LS)||localStorage.getItem(LS_OLD)}catch(e){}if(!raw)return Promise.resolve();var o;try{o=JSON.parse(raw)}catch(e){return Promise.resolve()}
-  return dec(KEY,o.iv,o.ct).then(adoptST).catch(function(){})}
+function loadST(){var raw=null,loc=null;try{raw=localStorage.getItem(LS)||localStorage.getItem(LS_OLD)}catch(e){}try{loc=raw?JSON.parse(raw):null}catch(e){}
+  var localP=loc?dec(KEY,loc.iv,loc.ct).catch(function(){return null}):Promise.resolve(null);
+  return loadToken().then(function(){
+    var remoteP=Promise.race([remoteGet(),new Promise(function(r,j){setTimeout(function(){j({s:"timeout"})},10000)})]).then(function(o){if(!o)return {none:1};return dec(KEY,o.iv,o.ct).catch(function(){return null})}).catch(function(){return {fail:1}});
+    return Promise.all([localP,remoteP])}).then(function(v){var l=v[0],r=v[1];
+    if(r&&!r.none&&!r.fail){var pick=(l&&(l.at||0)>(r.at||0))?l:r;adoptST(pick);if(pick===l&&TOKEN){dirty=true;setTimeout(flush,800);cloud="busy"}else cloud=TOKEN?"ok":"ro"}
+    else{if(l)adoptST(l);if(TOKEN&&l&&r&&r.none){dirty=true;setTimeout(flush,800);cloud="busy"}else cloud=TOKEN?(r&&r.fail?"err":"ok"):"local"}})}
 
 /* ================= config ================= */
 function buildD(){var d=clone(BASE),c=ST.cfg||{};
@@ -718,13 +749,14 @@ function menu(){
    +mi("edit","تعديل الأرقام الأساسية","edit")
    +mi("list","مهام عليك","todo",Object.keys(ST.todo).length+" من "+TODOS.length)
    +mi("info","قواعد الخطة","rules")
+   +mi("bolt","الحفظ في GitHub","gh",TOKEN?"مربوط":"غير مربوط")
    +mi("dl","حفظ نسخة في ملف","backup")
    +mi("ul","استرجاع من ملف","restore")
    +mi("xls","تنزيل الجدول (Excel)","csv")
    +mi("moon","الوضع الليلي","theme",{auto:"تلقائي",light:"فاتح",dark:"داكن"}[ST.theme||"auto"])
    +mi("lock","قفل الصفحة","lock")
    +'<button class="mi danger" data-mi="reset">'+ic("trash")+'مسح كل التأكيدات</button>'
-   +'<p class="small muted">التأكيدات محفوظة ومشفرة في هذا الجوال. احفظ نسخة في ملف قبل تغيير الجوال أو مسح المتصفح.</p><button class="btn" style="width:100%" data-mi="close">إغلاق</button>')}
+   +'<p class="small muted">كل تأكيد وتعديل ينحفظ مشفرًا في GitHub ويظهر لك في أي جهاز. النسخة في ملف احتياط إضافي.</p><button class="btn" style="width:100%" data-mi="close">إغلاق</button>')}
 function mi(i,t,k,s){return '<button class="mi" data-mi="'+k+'">'+ic(i)+t+(s?'<small>'+esc(s)+'</small>':'')+'</button>'}
 var TODOS=[["t1","تأكد من منصة وزارة التجارة هل المخالفة تقبل اعتراض أو تخفيض أو تقسيط"],["t2","تأكد هل شطب السجل يتطلب سداد المخالفة أول، وهل بقاؤه مفتوح يرتب رسوم"],["t3","وقف استخدام البطاقة بعد السداد أو نزّل سقفها"],["t4","افتح حساب ادخار للطوارئ وحساب ثاني للزواج والدفعة"],["t5","حدد ميزانية الزواج الكاملة، هل "+f(40000)+" تكفي؟"],["t6","لا تاخذ أي تمويل أو تقسيط جديد (تمارا وغيرها)"]];
 function scenSheet(){var marI=idx(D.marriage.due),post=P.rows[Math.min(N-1,marI+1)],bl=0;post.alloc.forEach(function(a){if(a.k==="bl")bl=a.plan});
@@ -734,6 +766,10 @@ function scenSheet(){var marI=idx(D.marriage.due),post=P.rows[Math.min(N-1,marI+
 function scenOut(){var S=P.S,marI=idx(D.marriage.due),post=P.rows[Math.min(N-1,marI+1)],bl=0;post.alloc.forEach(function(a){if(a.k==="bl")bl=a.plan});var o=$("#scenOut");if(!o)return;
   o.innerHTML='<div class="f2" style="margin-top:12px"><div class="stat"><div class="l">الفائض بعد الزواج</div><div class="v">'+F(Math.max(0,post.surplus))+'</div></div><div class="stat"><div class="l">قسط الدفعة الأخيرة</div><div class="v">'+F(bl)+'</div></div></div>'
    +(S.blShort>0.5?'<div class="tip bad" style="margin-top:10px">'+ic("alert")+'<div>ينقصك <b>'+F(S.blShort)+'</b> للدفعة الأخيرة في '+ml(P.balPayM)+'. الحل: تقلل الزيادة، أو تجمع أكثر قبل الزواج، أو تقرر بدري تبيع السيارة أو تعيد تمويل الدفعة.</div></div>':'<div class="tip good" style="margin-top:10px">'+ic("check")+'<div>الدفعة الأخيرة تكتمل '+at(S.blReadyAt)+' قبل موعدها، والاستثمار بعد 5 سنوات '+F(P.rows[N-1].b.inv)+'.</div></div>')}
+function ghSheet(){openSheet('<h2>الحفظ في GitHub</h2>'+(TOKEN?'<div class="tip good">'+ic("check")+'<div>هذا الجهاز مربوط. كل تأكيد ينحفظ مشفرًا في مستودعك ويظهر في أي جهاز تربطه.</div></div><div class="btnrow"><button class="btn" data-mi="close">تم</button><button class="btn danger" data-mi="ghOff">فصل هذا الجهاز</button></div>':
+  '<p class="small muted">مرة وحدة في كل جهاز: سوّ مفتاح من GitHub والصقه هنا. بعدها كل تأكيد ينحفظ مشفرًا في مستودعك، حتى لو مسحت المتصفح.</p>'
+  +'<ol class="small" style="padding-inline-start:18px;margin:8px 0"><li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--brand)">صفحة المفاتيح في GitHub</a></li><li>Token name: <b>khutati</b>، وExpiration: سنة</li><li>Repository access: <b>Only select repositories</b> ثم اختر <b>Financial-plan</b></li><li>Permissions ← Repository ← <b>Contents</b>: Read and write</li><li>Generate token، انسخه والصقه هنا</li></ol>'
+  +'<div class="field"><label for="ghTok">المفتاح</label><input class="in" id="ghTok" autocomplete="off" spellcheck="false" placeholder="github_pat_…" style="direction:ltr;font-size:14px"></div><div class="small" id="ghMsg" style="color:var(--bad);min-height:20px;margin-top:6px"></div><div class="btnrow"><button class="btn pri" data-mi="ghSave">ربط</button><button class="btn ghost" data-mi="close">لاحقًا</button></div>'))}
 function editSheet(){var c=ST.cfg;
   function fl(k,l,v,t){return '<div class="field"><label for="cf_'+k+'">'+l+'</label><input class="in" id="cf_'+k+'" data-cf="'+k+'" '+(t==="month"?'type="month" value="'+v+'"':'inputmode="decimal" value="'+f(v)+'"')+'></div>'}
   openSheet('<h2>تعديل الأرقام الأساسية</h2><p class="small muted">لو تغير راتبك أو هدفك، عدّله هنا والخطة كلها تتحدث.</p>'
@@ -795,7 +831,8 @@ function confirmAll(m){var before=wasFull(m);
   for(var pass=0;pass<3;pass++){recompute();var r=rowOf(m);r.lines.forEach(function(x){if(!x.done)setPaid(m,x.k,R(x.plan*100)/100)})}
   recompute();afterConfirm(m,before)}
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-tab],[data-go],[data-gom],[data-m],[data-mnav],[data-act],[data-tick],[data-flow],[data-tbl],[data-mi],[data-todo],#menuBtn,#scrim");if(!t)return;
+  var t=e.target.closest("[data-tab],[data-go],[data-gom],[data-m],[data-mnav],[data-act],[data-tick],[data-flow],[data-tbl],[data-mi],[data-todo],#menuBtn,#scrim,#savedBtn");if(!t)return;
+  if(t.id==="savedBtn"){if(cloud==="err"){dirty=true;flush()}else ghSheet();return}
   if(t.id==="menuBtn"){menu();return}
   if(t.id==="scrim"){closeSheet();return}
   if(t.dataset.tab){TAB=t.dataset.tab;if(TAB==="mon"&&!CUR)CUR=P.rows[nowIdx()].m;render();return}
@@ -822,13 +859,18 @@ document.addEventListener("click",function(e){
   if(x==="scen"){scenSheet();return}
   if(x==="scen0"){ST.extra=0;saveST();recompute();scenSheet();render(true);return}
   if(x==="edit"){editSheet();return}
+  if(x==="gh"){ghSheet();return}
+  if(x==="ghSave"){var tk=($("#ghTok").value||"").trim();if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)){$("#ghMsg").textContent="المفتاح لازم يبدأ بـ github_pat_";return}$("#ghMsg").textContent="جاري التحقق…";var old=TOKEN;TOKEN=tk;
+    api("").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j.permissions||!j.permissions.push)throw 0;return ensureBranch()}).then(function(){return saveToken(tk)}).then(function(){return remoteGet().catch(function(){return null})}).then(function(o){return o?dec(KEY,o.iv,o.ct).then(function(s){if((s.at||0)>(ST.at||0)){adoptST(s);applyTheme()}}).catch(function(){}):null}).then(function(){dirty=true;flush();closeSheet();render(true);toast("تم الربط، كل شي ينحفظ في GitHub")})
+    .catch(function(){TOKEN=old;$("#ghMsg").textContent="المفتاح ما اشتغل. تأكد إنه على مستودع Financial-plan وصلاحية Contents: Read and write."});return}
+  if(x==="ghOff"){saveToken(null);setSaved("local");closeSheet();toast("تم فصل GitHub من هذا الجهاز");return}
   if(x==="todo"){todoSheet();return}
   if(x==="rules"){rulesSheet();return}
   if(x==="backup"){backup();return}
   if(x==="restore"){$("#fileIn").click();return}
   if(x==="csv"){csv();return}
   if(x==="theme"){ST.theme={auto:"dark",dark:"light",light:"auto"}[ST.theme||"auto"];applyTheme();saveST();menu();render(true);return}
-  if(x==="lock"){location.reload();return}
+  if(x==="lock"){if(dirty)flush();setTimeout(function(){location.reload()},dirty||saving?1500:0);return}
   if(x==="reset"){if(confirm("تمسح كل التأكيدات والمهام؟ ما تقدر ترجعها إلا من ملف نسخة.")){ST.paid={};ST.todo={};saveST();closeSheet();render(true);toast("تم المسح")}return}
   if(x==="efSave"){var v2=num($("#efIn").value);setPaid(CUR,"efOut",v2||null);closeSheet();render(true);return}
   if(x==="saveCfg"){var c={};document.querySelectorAll("[data-cf]").forEach(function(el){var k=el.dataset.cf;if(k==="marDue"){if(/^\d{4}-\d{2}$/.test(el.value))c[k]=el.value}else{var v=num(el.value);if(v!=null)c[k]=v}});
@@ -856,7 +898,7 @@ function dots(){Array.prototype.forEach.call(document.querySelectorAll("#dots i"
 function press(k){if(k==="del")pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;dots();if(pin.length===4)tryPin()}
 function tryPin(){busy=true;var msg=$("#lockMsg");msg.className="";msg.textContent="جاري الفتح…";
   derive(pin).then(function(key){return dec(key,ENC.iv,ENC.ct).then(function(d){KEY=key;BASE=d})}).then(loadST).then(function(){
-    applyTheme();$("#lock").hidden=true;$("#app").hidden=false;recompute();CUR=P.rows[nowIdx()].m;render()})
+    applyTheme();$("#lock").hidden=true;$("#app").hidden=false;recompute();CUR=P.rows[nowIdx()].m;render();setSaved(cloud);var asked=null;try{asked=localStorage.getItem("khutati-gh-asked")}catch(e){}if(!TOKEN&&!asked){try{localStorage.setItem("khutati-gh-asked","1")}catch(e){}setTimeout(ghSheet,600)}})
   .catch(function(){pin="";dots();msg.className="err";msg.textContent="الرقم غير صحيح";var d=$("#dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")})
   .then(function(){busy=false})}
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
