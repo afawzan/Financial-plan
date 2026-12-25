@@ -473,16 +473,21 @@ function saveST(){if(!KEY)return;ST.at=Date.now();encObj(ST).then(function(o){tr
   if(!TOKEN){setSaved(cloud==="ro"?"ro":"local");return}dirty=true;setSaved("busy");clearTimeout(saveT);saveT=setTimeout(flush,1200)}
 function ensureBranch(){return api("/git/ref/heads/"+GH.branch).then(function(r){if(r.ok)return true;if(r.status!==404)throw {s:r.status};
   return api("/git/ref/heads/main").then(function(r2){if(!r2.ok)throw {s:r2.status};return r2.json()}).then(function(j){return api("/git/refs",{method:"POST",body:{ref:"refs/heads/"+GH.branch,sha:j.object.sha}})}).then(function(r3){if(!r3.ok&&r3.status!==422)throw {s:r3.status};return true})})}
-function remoteGet(){return api("/contents/"+GH.path+"?ref="+GH.branch).then(function(r){if(r.status===404)return null;if(!r.ok)throw {s:r.status};return r.json()}).then(function(j){if(!j)return null;SHA=j.sha;return JSON.parse(b64utf8(j.content))})}
-var BLOCK=false;
+function remoteGet(){return api("/contents/"+GH.path+"?ref="+GH.branch).then(function(r){if(r.status===404)return null;if(!r.ok)throw {s:r.status};return r.json()}).then(function(j){if(!j)return null;SHA=j.sha;var o=JSON.parse(b64utf8(j.content));RAT=Math.max(RAT,+o.at||0);return o})}
+var BLOCK=false,RAT=0;
+/* Another device (or an update) wrote a newer plan: take it, keep this device's new purchases and months, then save. Never overwrite it blindly. */
+function pullNewer(j){var o;try{o=JSON.parse(b64utf8(j.content))}catch(e){return Promise.resolve(false)}
+  return decS(o).then(function(s){if(!s||(s.at||0)<=RAT)return false;mergeInto(s,ST);adoptST(s);ST.at=Date.now();RAT=s.at||0;recompute();render(true);toast("تم تحديث الخطة من آخر نسخة محفوظة");return true}).catch(function(){return false})}
+function checkRemote(){if(!KEY||!TOKEN||saving||dirty)return;api("/contents/"+GH.path+"?ref="+GH.branch).then(function(x){return x.ok?x.json():null}).then(function(j){if(!j||dirty||saving)return;var sha=j.sha;return pullNewer(j).then(function(ch){SHA=sha})}).catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")checkRemote()});
 function flush(retry){if(saving||!dirty||!TOKEN||BLOCK)return;saving=true;dirty=false;
-  encObj(ST).then(function(o){o.at=ST.at;var body={message:"Update plan ("+new Date().toISOString().slice(0,16).replace("T"," ")+")",content:utf8b64(JSON.stringify(o)),branch:GH.branch};if(SHA)body.sha=SHA;
+  var o2at=0;encObj(ST).then(function(o){o.at=ST.at;o2at=o.at;var body={message:"Update plan ("+new Date().toISOString().slice(0,16).replace("T"," ")+")",content:utf8b64(JSON.stringify(o)),branch:GH.branch};if(SHA)body.sha=SHA;
     return api("/contents/"+GH.path,{method:"PUT",body:body})}).then(function(r){
-      if(r.ok)return r.json().then(function(j){SHA=j.content.sha;saving=false;if(dirty)flush();else{setSaved("ok");runDeletes()}});
+      if(r.ok)return r.json().then(function(j){SHA=j.content.sha;RAT=Math.max(RAT,+o2at||0);saving=false;if(dirty)flush();else{setSaved("ok");runDeletes()}});
       saving=false;dirty=true;
       if(r.status===401||r.status===403){setSaved("auth");return}
       if(r.status===404&&!retry){return ensureBranch().then(function(){flush(1)})}
-      if((r.status===409||r.status===422)&&!retry){return api("/contents/"+GH.path+"?ref="+GH.branch).then(function(x){return x.ok?x.json():null}).then(function(j){SHA=j?j.sha:null;flush(1)})}
+      if((r.status===409||r.status===422)&&!retry){return api("/contents/"+GH.path+"?ref="+GH.branch).then(function(x){return x.ok?x.json():null}).then(function(j){SHA=j?j.sha:null;return j?pullNewer(j).then(function(){flush(1)}):flush(1)})}
       setSaved("err");setTimeout(function(){flush()},5000)})
   .catch(function(){saving=false;dirty=true;setSaved("err");setTimeout(function(){flush()},5000)})}
 window.addEventListener("pagehide",function(){if(dirty)flush()});
