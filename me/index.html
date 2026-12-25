@@ -271,6 +271,7 @@ main.anim>*:nth-child(2){animation-delay:.04s}main.anim>*:nth-child(3){animation
 .it .nm{flex:1;min-width:0;line-height:1.35}
 .it .nm b{font-weight:600;display:block;font-size:14.5px}
 .it .nm small{color:var(--muted);font-size:12px}
+.it .nm[data-line]{cursor:pointer}.it .nm .more{color:var(--muted);font-weight:400;margin-inline-start:4px}
 .it input{width:96px;flex:none;font-family:var(--fd);font-weight:600;font-size:16px;text-align:center;padding:9px 6px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
 .it input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
 .it input.diff{color:var(--warn)}
@@ -490,7 +491,7 @@ function loadToken(){try{var raw=localStorage.getItem(LS_TOK);if(!raw)return Pro
 function saveToken(t){TOKEN=t;if(!t){try{localStorage.removeItem(LS_TOK)}catch(e){}return Promise.resolve()}return encObj({t:t}).then(function(o){try{localStorage.setItem(LS_TOK,JSON.stringify(o))}catch(e){}})}
 function adoptST(s){if(!s||typeof s!=="object")return;
   ST.paid=s.paid&&typeof s.paid==="object"?s.paid:{};ST.extra=+s.extra||0;ST.cfg=s.cfg&&typeof s.cfg==="object"?s.cfg:{};
-  ST.todo=s.todo&&typeof s.todo==="object"?s.todo:(ST.paid._todo||{});delete ST.paid._todo;ST.theme=s.theme||"auto";ST.at=+s.at||0;ST.tx=s.tx&&typeof s.tx==="object"?s.tx:{};ST.mer=s.mer&&typeof s.mer==="object"?s.mer:{};ST.trackFrom=s.trackFrom||null;ST.rec=+s.rec||0;if(fixDates())setTrackFrom(true);
+  ST.todo=s.todo&&typeof s.todo==="object"?s.todo:(ST.paid._todo||{});delete ST.paid._todo;ST.theme=s.theme||"auto";ST.at=+s.at||0;ST.tx=s.tx&&typeof s.tx==="object"?s.tx:{};ST.mer=s.mer&&typeof s.mer==="object"?s.mer:{};ST.trackFrom=s.trackFrom||null;ST.dfr=s.dfr&&typeof s.dfr==="object"?s.dfr:{};ST.ext=s.ext&&typeof s.ext==="object"?s.ext:{};ST.adds=s.adds&&typeof s.adds==="object"?s.adds:{};ST.rec=+s.rec||0;if(fixDates())setTrackFrom(true);
   // migrate v1 keys ok:fx0 -> amounts
   Object.keys(ST.paid).forEach(function(m){var pc=ST.paid[m];Object.keys(pc).forEach(function(k){if(k.indexOf("ok:")===0){delete pc[k]}})})}
 function loadST(){var raw=null,loc=null;try{raw=localStorage.getItem(LS)||localStorage.getItem(LS_OLD)}catch(e){}try{loc=raw?JSON.parse(raw):null}catch(e){}
@@ -515,18 +516,21 @@ function buildD(){var d=clone(BASE),c=ST.cfg||{};
  4 car final payment: all that is left before the marriage, paced after it   5 purchases box (after the marriage)   6 investment: the rest
  Any line confirmed with a different amount moves the difference to next month. */
 function simulate(D,ST){
-  var start=D.start,paid=ST.paid||{},extra=+ST.extra||0;
+  var start=D.start,paid=ST.paid||{},extra=+ST.extra||0,dfr=ST.dfr||{},ext=ST.ext||{},adds=ST.adds||{};
   var od=D.overdue.map(function(d){return {id:d.id,n:d.n,rem:d.a,orig:d.a,at:null,note:d.note,seize:d.seize||null}});
   var car=D.loans.filter(function(l){return l.balloon})[0];
   var balDue=addM(start,car.m-1),balPayM=addM(start,car.m);
   var S={flex:0,mar:0,ef:0,bl:0,box:0,inv:0,carry:0,marAt:null,marShort:0,marSpent:0,efAt:null,blReadyAt:null,blPaidAt:null,blShort:0,odAt:null,boxAt:null,invAt:null,freeAt:null};
   var rows=[],paidTo={};
   for(var i=0;i<N;i++){
-    var m=addM(start,i),pc=paid[m]||{},afterMar=diffM(D.marriage.due,m)>0;
-    var r={m:m,i:i,lines:[],carryIn:S.carry,deficit:0,events:[],why:[]};
-    function L(o){o.act=pc[o.k]!=null?pc[o.k]:o.plan;o.done=pc[o.k]!=null;r.lines.push(o);return o}
+    var m=addM(start,i),pc=paid[m]||{},dO=dfr[m]||{},afterMar=diffM(D.marriage.due,m)>0;
+    var r={m:m,i:i,lines:[],carryIn:S.carry,deficit:0,events:[],why:[],ext:[]};
+    function L(o){var dq=(o.g==="exp"||o.g==="ins")&&o.k!=="liv"&&!o.seized?dO[o.k]:null;
+      if(dq&&+dq.a>0.5){o.dfA=Math.min(+dq.a,o.plan);o.plan=Math.max(0,o.plan-o.dfA);o.sub="أُجّل "+f(o.dfA)+" إلى "+ml(addM(m,1))+(o.plan>0.5?" · المتبقي "+f(o.plan):"")}
+      o.act=pc[o.k]!=null?pc[o.k]:o.plan;o.done=pc[o.k]!=null||(o.dfA>0.5&&o.plan<=0.5);r.lines.push(o);return o}
     var inc=L({k:"inc",g:"inc",n:"الراتب",sub:"",plan:D.salary});
     var livPlan=D.living+(afterMar?extra:0),szT=0;
+    var eO=ext[m]||{};od.forEach(function(d){var a=+eO[d.id]||0;if(a>0.5&&d.rem>0.5){a=Math.min(a,d.rem);d.rem-=a;r.ext.push({id:d.id,n:d.n,a:a})}});
     od.forEach(function(d){var a=d.seize&&d.seize[m];if(a&&d.rem>0.5){a=Math.min(a,d.rem);szT+=a;d.szNow=a}else d.szNow=0});
     var livCut=0;if(szT>0){var base=D.salary-livPlan-sum(D.fixed,function(x){return x.a})-sum(D.loans.filter(function(l){return i<l.m}),function(l){return l.a})-(i<D.card.m?D.card.total/D.card.m:0);livCut=Math.min(livPlan,Math.max(0,szT-base));livPlan-=livCut}
     var liv=L({k:"liv",g:"exp",n:"المعيشة",sub:livCut>0.5?"مخفّضة "+f(livCut)+" بسبب الحجز على الراتب":afterMar&&extra?"شاملة زيادة ما بعد الزواج "+f(extra):"المصروفات اليومية",plan:livPlan});
@@ -535,7 +539,9 @@ function simulate(D,ST){
     D.fixed.forEach(function(x,j){L({k:"fx"+j,g:"exp",n:x.n,sub:"",plan:x.a})});
     D.loans.forEach(function(l){if(i<l.m)L({k:"ln:"+l.id,g:"ins",n:l.n,sub:"قسط "+(i+1)+" من "+l.m+(i===l.m-1?" · الأخير":""),plan:l.a,debt:l.id})});
     if(i<D.card.m)L({k:"card",g:"ins",n:D.card.n,sub:"دفعة "+(i+1)+" من "+D.card.m+(i===D.card.m-1?" · الأخيرة":""),plan:D.card.total/D.card.m,debt:"card"});
-    od.forEach(function(d){if(d.szNow>0.5)L({k:"sz:"+d.id,g:"ins",n:d.n,sub:"حجز على الراتب · المتبقي بعده "+f(Math.max(0,d.rem-d.szNow)),plan:d.szNow,debt:d.id,seized:1})});
+    var pm=addM(m,-1),dI=dfr[pm]||{};Object.keys(dI).forEach(function(k){var e=dI[k];if(e&&+e.a>0.5)L({k:"df:"+k,g:"ins",n:e.n||"دفعة مؤجلة",sub:"مؤجلة من "+ml(pm),plan:+e.a,dfIn:1})});
+    Object.keys(adds).forEach(function(id){var e=adds[id];if(e&&e.m===m&&+e.a>0.5)L({k:"ad:"+id,g:"ins",n:e.n||"التزام",sub:"التزام إضافي",plan:+e.a,addId:id})});
+    od.forEach(function(d){if(d.szNow>0.5)L({k:"sz:"+d.id,g:"ins",n:d.n,sub:"حجز على الراتب · المتبقي بعده "+f(Math.max(0,d.rem-d.szNow)),plan:d.szNow,debt:d.id,seized:1,odId:d.id,odRem:d.rem})});
     var ess=r.lines.filter(function(x){return x.g!=="inc"});
     r.essPlan=sum(ess,function(x){return x.plan});
     r.expPlan=sum(ess.filter(function(x){return x.g==="exp"}),function(x){return x.plan});
@@ -552,7 +558,7 @@ function simulate(D,ST){
     function take(x){x=Math.max(0,Math.min(x,cash));cash-=x;return x}
     var alloc=[];
     function add(k,n,sub,plan,col,ico){alloc.push({k:k,g:"sav",n:n,sub:sub,plan:plan,col:col,ico:ico})}
-    od.forEach(function(d){if(d.rem>0.5){var x=take(d.rem);if(x>0.5)add("od:"+d.id,d.n,d.rem-x>0.5?"المتبقي بعدها "+f(d.rem-x):"يُسدَّد هذا الشهر",x,"debt","alert")}});
+    od.forEach(function(d){if(d.rem>0.5){var x=take(d.rem);if(x>0.5){add("od:"+d.id,d.n,d.rem-x>0.5?"المتبقي بعدها "+f(d.rem-x):"يُسدَّد هذا الشهر",x,"debt","alert");alloc[alloc.length-1].odId=d.id;alloc[alloc.length-1].odRem=d.rem}}});
     if(i>=1&&S.flex<FLEX.seedTo){var fx=take(Math.min(FLEX.seed,FLEX.seedTo-S.flex));if(fx>0.5)add("flex","صندوق المرونة","حتى "+f(FLEX.seedTo),fx,"flex","sliders")}
     var odDone=od.every(function(d){var p=sum(alloc.filter(function(a){return a.k==="od:"+d.id}),function(a){return a.plan});return d.rem-p<=0.5});
     if(odDone){
@@ -629,7 +635,8 @@ function nameDate(name){var nm=normDigits(String(name||"")).match(/(\d{4})(\d{2}
 function mergeInto(base,o){var n=0;if(!o||typeof o!=="object")return 0;base.tx=base.tx||{};base.paid=base.paid||{};base.mer=base.mer||{};
   Object.keys(o.tx||{}).forEach(function(k){if(!base.tx[k]){base.tx[k]=o.tx[k];n++}});
   Object.keys(o.paid||{}).forEach(function(m){if(!base.paid[m]){base.paid[m]=o.paid[m];n++}});
-  Object.keys(o.mer||{}).forEach(function(k){if(!base.mer[k])base.mer[k]=o.mer[k]});return n}
+  Object.keys(o.mer||{}).forEach(function(k){if(!base.mer[k])base.mer[k]=o.mer[k]});
+  ["dfr","ext","adds"].forEach(function(f0){base[f0]=base[f0]||{};Object.keys(o[f0]||{}).forEach(function(k){if(!base[f0][k]){base[f0][k]=o[f0][k];n++}})});return n}
 function recoverHistory(){if(!KEY||ST.rec>=2)return Promise.resolve(0);var got=0;
   return api("/commits?sha="+GH.branch+"&path="+GH.path+"&per_page=60").then(function(r){return r.ok?r.json():[]}).then(function(cs){var ch=Promise.resolve();
     (cs||[]).forEach(function(c){ch=ch.then(function(){return api("/contents/"+GH.path+"?ref="+c.sha).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var o=JSON.parse(b64utf8(j.content));return decS(o).then(function(st){got+=mergeInto(ST,st)}).catch(function(){})}).catch(function(){})})});
@@ -911,6 +918,8 @@ function vMon(){
   if(r.deficit>0.5)h+='<div class="tip bad">'+ic("alert")+'<div>عجز '+F(r.deficit)+' ريال، يُخصم من الشهر التالي.</div></div>';
   r.why.forEach(function(w){h+='<div class="tip warn">'+ic("alert")+'<div>'+esc(w)+'</div></div>'});
   if(r.events.length)h+='<div class="tip good">'+ic("flag")+'<div><b>استحقاقات هذا الشهر</b><br>'+r.events.map(function(e){return esc(e.t)}).join("<br>")+'</div></div>';
+  r.ext.forEach(function(e){h+='<div class="tip good">'+ic("check")+'<div>سُدّدت '+esc(e.n)+' بمبلغ '+F(e.a)+' ريال من خارج الراتب. <button class="lnk" data-mi="extDel" data-od="'+esc(e.id)+'">تراجع</button></div></div>'});
+  var dfT=sum(r.lines.filter(function(x){return x.dfA>0.5}),function(x){return x.dfA});if(dfT>0.5)h+='<div class="tip warn">'+ic("info")+'<div>مؤجل '+F(dfT)+' ريال إلى '+ml(addM(r.m,1))+'، ويظهر هناك ضمن الأقساط.</div></div>';
   if(r.blPaid)h+='<div class="tip">'+ic("car")+'<div>تُسدَّد الدفعة النهائية '+F(r.blPaid)+' من رصيد صندوقها.</div></div>';
   var grp=[["inc","الدخل"],["exp","المصاريف"],["ins","الأقساط"],["sav","توزيع الفائض"]];
   grp.forEach(function(g){var ls=r.lines.filter(function(x){return x.g===g[0]});if(!ls.length)return;
@@ -918,10 +927,13 @@ function vMon(){
     h+='<div class="grp"><h3>'+g[1]+'</h3><small>'+(g[0]==="sav"?"":"")+F(t)+'</small></div><div class="items">';
     ls.forEach(function(x,j){var diff=x.done&&Math.abs(x.act-x.plan)>0.5;
       h+='<div class="it'+(x.done?" done":"")+'">'+(g[0]==="sav"?'<span class="pr" style="background:'+COL[x.col]+'">'+(j+1)+'</span>':'')
-        +'<div class="nm"><b>'+esc(x.n)+'</b><small>'+(x.k==="liv"&&x.trk!=null?(x.auto?"فعلي · المخطط "+f(x.plan):"المصروف حتى الآن "+f(x.trk)+" من "+f(x.plan)):diff?"المخطط "+f(x.plan):esc(x.sub||("المخطط "+f(x.plan))))+'</small></div>'
+        +'<div class="nm"'+(lineOpts(x)?' data-line="'+x.k+'" role="button" tabindex="0"':'')+'><b>'+esc(x.n)+(lineOpts(x)?' <span class="more">⋯</span>':'')+'</b><small>'+(x.k==="liv"&&x.trk!=null?(x.auto?"فعلي · المخطط "+f(x.plan):"المصروف حتى الآن "+f(x.trk)+" من "+f(x.plan)):diff?"المخطط "+f(x.plan):esc(x.sub||("المخطط "+f(x.plan))))+'</small></div>'
         +'<input inputmode="decimal" class="'+(diff?"diff":"")+'" data-k="'+x.k+'" data-plan="'+R(x.plan)+'" value="'+f(x.done?x.act:x.plan)+'" aria-label="المبلغ الفعلي">'
         +'<button class="ck'+(x.done?" on":"")+'" data-tick="'+x.k+'" data-plan="'+R(x.plan)+'" aria-label="تأكيد">'+ic("check")+'</button></div>'});
     h+='</div>'});
+  if(r.alloc.some(function(x){return !x.done}))h+='<div class="btnrow"><button class="btn ghost" data-act="sav0">'+ic("alert")+'الفائض غير متوفر فعليًا: صفّر التوزيع</button></div>';
+  h+='<div class="btnrow"><button class="btn" data-act="dfAll">'+ic("cal")+'تأجيل غير المؤكد</button><button class="btn" data-act="adNew">'+ic("list")+'إضافة التزام</button></div>';
+  h+='<p class="small muted" style="margin:6px 2px 0">اضغط اسم أي بند فيه ⋯ لتأجيله للشهر التالي، أو لتسجيل سداد متأخرة من خارج الراتب.</p>';
   h+='<div class="btnrow"><button class="btn" data-act="efout">'+ic("shield")+'سحب من صندوق الطوارئ</button><button class="btn" data-act="upto">'+ic("list")+'تأكيد الأشهر السابقة</button></div>';
   if(Math.abs(r.flexIn||0)>0.5)h+='<div class="tip">'+ic("sliders")+'<div>'+(r.flexIn>0?"وفر في المعيشة "+F(r.flexIn)+" حُوِّل إلى صندوق المرونة.":"تجاوز في المعيشة "+F(-r.flexIn)+" غُطّي من صندوق المرونة.")+'</div></div>';
   if(r.efOut>0.5)h+='<div class="tip warn">'+ic("info")+'<div>سحب '+F(r.efOut)+' من الطوارئ، وتُعاد تعبئته تلقائيًا.</div></div>';
@@ -1060,6 +1072,16 @@ function csv(){var hd=["الشهر","مؤكد","الدخل","المعيشة وا
   var lines=[hd.join(",")];P.rows.forEach(function(r){function g(fn){return R(sum(r.lines.filter(fn),function(x){return x.act}))}
     lines.push([ml(r.m),r.nDone+"/"+r.total,R(r.lines[0].act),g(function(x){return x.g==="exp"}),g(function(x){return x.g==="ins"}),g(function(x){return x.k.indexOf("od:")===0}),g(function(x){return x.k==="mar"}),g(function(x){return x.k==="ef"}),g(function(x){return x.k==="bl"}),g(function(x){return x.k==="box"}),g(function(x){return x.k==="inv"}),R(r.carryOut),R(r.debt),R(r.b.ef),R(r.b.mar),R(r.b.bl),R(r.b.box),R(r.b.inv),R(r.sav)].join(","))});
   download("khutati-table-"+stamp()+".csv","﻿"+lines.join("\r\n"),"text/csv;charset=utf-8");toast("تم تنزيل الجدول")}
+function lineOpts(x){return ((x.g==="exp"||x.g==="ins")&&x.k!=="liv"&&!x.seized)||!!x.odId}
+var LK=null;
+function dfSet(m,k,a,n){ST.dfr=ST.dfr||{};var o=ST.dfr[m]||(ST.dfr[m]={});if(a==null||a<=0.5)delete o[k];else o[k]={a:R(a*100)/100,n:n};if(!Object.keys(o).length)delete ST.dfr[m];var pc=ST.paid[m];if(pc&&pc[k]!=null)delete pc[k];if(pc&&!Object.keys(pc).length)delete ST.paid[m];saveST()}
+function lineSheet(k){var r=rowOf(CUR),x=r.lines.filter(function(l){return l.k===k})[0];if(!x)return;LK=k;var nx=ml(addM(CUR,1)),h='<h2>'+esc(x.n)+'</h2><p class="small muted">'+ml(CUR)+(x.dfIn?' · '+esc(x.sub):'')+'</p>';
+  if(x.odId){h+='<p class="small">سدّدتها من مال خارج الراتب (دعم أو مدخرات)؟ سجّل المبلغ، فتُخصم من المتبقي عليها ولا تُخصم من راتب هذا الشهر.</p><div class="field"><label for="exIn">المبلغ المسدَّد</label><input class="in" id="exIn" inputmode="decimal" value="'+f(x.odRem||x.plan)+'"></div><div class="btnrow"><button class="btn pri" data-mi="extSave" data-od="'+esc(x.odId)+'">تسجيل السداد</button><button class="btn ghost" data-mi="close">إلغاء</button></div>'}
+  else if(x.dfA>0.5){h+='<p class="small">مؤجل '+F(x.dfA)+' ريال إلى '+nx+'.</p><div class="btnrow"><button class="btn pri" data-mi="dfDel">إلغاء التأجيل</button><button class="btn ghost" data-mi="close">إغلاق</button></div>'}
+  else{h+='<p class="small">ينتقل المبلغ إلى '+nx+' كدفعة مؤجلة تُسدَّد مع التزاماته، ولا يُحسب وفرًا.</p><div class="field"><label for="dfIn">المبلغ المؤجَّل</label><input class="in" id="dfIn" inputmode="decimal" value="'+f(x.plan)+'"></div><div class="btnrow"><button class="btn pri" data-mi="dfSave">تأجيل إلى '+nx+'</button><button class="btn ghost" data-mi="close">إلغاء</button></div>'}
+  if(x.addId)h+='<button class="btn ghost" style="width:100%;margin-top:10px;color:var(--bad)" data-mi="adDel">حذف هذا الالتزام</button>';
+  openSheet(h)}
+function adSheet(){openSheet('<h2>إضافة التزام</h2><p class="small muted">دفعة لمرة واحدة، مثل تابي أو تمارا، تُضاف إلى أقساط '+ml(CUR)+'.</p><div class="field"><label for="adN">الاسم</label><input class="in" id="adN" placeholder="مثال: تابي"></div><div class="field"><label for="adA">المبلغ</label><input class="in" id="adA" inputmode="decimal" placeholder="0"></div><div class="btnrow"><button class="btn pri" data-mi="adSave">إضافة</button><button class="btn ghost" data-mi="close">إلغاء</button></div>')}
 function backup(){encObj(ST).then(function(o){download("khutati-backup-"+stamp()+".json",JSON.stringify(o),"application/json");toast("تم حفظ نسخة مشفرة")})}
 
 /* ================= render ================= */
@@ -1098,7 +1120,7 @@ function confirmAll(m){var before=wasFull(m);
   for(var pass=0;pass<3;pass++){recompute();var r=rowOf(m);r.lines.forEach(function(x){if(!x.done)setPaid(m,x.k,R(x.plan*100)/100)})}
   recompute();afterConfirm(m,before)}
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-em],[data-fcat],[data-fbank],[data-fclear],[data-txdel],[data-go2],[data-tx],[data-setcat],[data-tab],[data-go],[data-gom],[data-m],[data-mnav],[data-act],[data-tick],[data-flow],[data-tbl],[data-mi],[data-todo],#menuBtn,#scrim,#savedBtn");if(!t)return;
+  var t=e.target.closest("[data-em],[data-fcat],[data-fbank],[data-fclear],[data-txdel],[data-go2],[data-tx],[data-setcat],[data-tab],[data-go],[data-gom],[data-m],[data-mnav],[data-act],[data-tick],[data-flow],[data-tbl],[data-mi],[data-todo],[data-line],#menuBtn,#scrim,#savedBtn");if(!t)return;
   if(t.dataset.em){var ms=expMonths(),ii=ms.indexOf(EXPM)+(+t.dataset.em);if(ms[ii])EXPM=ms[ii];render(true);return}
   if(t.dataset.fcat){FILT.cat=FILT.cat===t.dataset.fcat?null:t.dataset.fcat;render(true);return}
   if(t.dataset.fbank){FILT.bank=FILT.bank===t.dataset.fbank?null:t.dataset.fbank;render(true);return}
@@ -1122,7 +1144,13 @@ document.addEventListener("click",function(e){
     if(pc[k2]!=null){setPaid(CUR,k2,null)}else{var inp=document.querySelector('input[data-k="'+k2+'"]'),v=inp?num(inp.value):null;setPaid(CUR,k2,v==null?+t.dataset.plan:v);buzz();
       if(v!=null&&Math.abs(v-t.dataset.plan)>0.5)toast(v<+t.dataset.plan?"ترحيل "+f(t.dataset.plan-v)+" للشهر التالي":"خصم "+f(v-t.dataset.plan)+" من الشهر التالي")}
     render(true);afterConfirm(CUR,before);var nb=document.querySelector('[data-tick="'+k2+'"]');if(nb)nb.classList.add("pop");return}
+  if(t.dataset.line){lineSheet(t.dataset.line);return}
   var a=t.dataset.act;
+  if(a==="dfAll"){var r0=rowOf(CUR),ls0=r0.lines.filter(function(x){return lineOpts(x)&&!x.odId&&!x.done&&x.plan>0.5});if(!ls0.length){toast("لا توجد بنود غير مؤكدة للتأجيل");return}
+    var tot=sum(ls0,function(x){return x.plan});if(!confirm("تأجيل "+ls0.length+" بنود غير مؤكدة بمجموع "+f(tot)+" ريال إلى "+ml(addM(CUR,1))+"؟\n\n"+ls0.map(function(x){return "• "+x.n+": "+f(x.plan)}).join("\n")))return;
+    ls0.forEach(function(x){dfSet(CUR,x.k,x.plan+(x.dfA||0),x.n)});render(true);toast("تم تأجيل "+f(tot)+" إلى "+ml(addM(CUR,1)));return}
+  if(a==="adNew"){adSheet();return}
+  if(a==="sav0"){var rs=rowOf(CUR);if(!confirm("تسجيل توزيع الفائض في "+ml(CUR)+" صفرًا؟ استخدمه إذا صرفت الفائض فعليًا ولم يُدَّخر."))return;rs.alloc.forEach(function(x){if(!x.done)setPaid(CUR,x.k,0)});render(true);toast("تم تصفير التوزيع");return}
   if(a==="all"){confirmAll(CUR);buzz();render(true);return}
   if(a==="none"){delete ST.paid[CUR];saveST();render(true);toast("تم إلغاء تأكيد "+ml(CUR));return}
   if(a==="upto"){var cnt=0;for(var i=0;i<idx(CUR);i++){var mm=P.rows[i].m;if(!wasFull(mm)){confirmAll(mm);cnt++}}render(true);toast(cnt?"تم تأكيد "+months(cnt)+" قبل "+ml(CUR):"كل الأشهر السابقة مؤكدة");return}
@@ -1131,6 +1159,12 @@ document.addEventListener("click",function(e){
   if(a==="gonow"){CUR=P.rows[nowIdx()].m;TAB="mon";render();return}
   var x=t.dataset.mi;if(!x)return;
   if(x==="close"){closeSheet();return}
+  if(x==="dfSave"){var rl=rowOf(CUR).lines.filter(function(l){return l.k===LK})[0],dv=num($("#dfIn").value);if(!rl||!dv){toast("أدخل المبلغ");return}dfSet(CUR,LK,Math.min(dv,rl.plan),rl.n);closeSheet();render(true);toast("تم التأجيل إلى "+ml(addM(CUR,1)));return}
+  if(x==="dfDel"){dfSet(CUR,LK,null);closeSheet();render(true);toast("تم إلغاء التأجيل");return}
+  if(x==="adSave"){var an=($("#adN").value||"").trim(),aa=num($("#adA").value);if(!an||!aa){toast("أدخل الاسم والمبلغ");return}ST.adds=ST.adds||{};ST.adds["a"+Date.now()]={m:CUR,n:an,a:aa};saveST();closeSheet();render(true);toast("تمت الإضافة");return}
+  if(x==="adDel"){var rl2=rowOf(CUR).lines.filter(function(l){return l.k===LK})[0];if(rl2&&rl2.addId&&confirm("حذف "+rl2.n+"؟")){delete ST.adds[rl2.addId];if(ST.paid[CUR])delete ST.paid[CUR][LK];saveST();closeSheet();render(true);toast("تم الحذف")}return}
+  if(x==="extSave"){var ev=num($("#exIn").value),oid=t.dataset.od;if(!ev){toast("أدخل المبلغ");return}ST.ext=ST.ext||{};var eo=ST.ext[CUR]||(ST.ext[CUR]={});eo[oid]=ev;if(ST.paid[CUR]){delete ST.paid[CUR]["sz:"+oid];delete ST.paid[CUR]["od:"+oid]}saveST();closeSheet();render(true);toast("تم تسجيل السداد");return}
+  if(x==="extDel"){var oid2=t.dataset.od;if(ST.ext&&ST.ext[CUR]){delete ST.ext[CUR][oid2];if(!Object.keys(ST.ext[CUR]).length)delete ST.ext[CUR]}saveST();render(true);toast("تم التراجع");return}
   if(x==="scen"){scenSheet();return}
   if(x==="scen0"){ST.extra=0;saveST();recompute();scenSheet();render(true);return}
   if(x==="edit"){editSheet();return}
