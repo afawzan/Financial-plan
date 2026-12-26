@@ -926,8 +926,14 @@ function vMon(){
   r.ext.forEach(function(e){h+='<div class="tip good">'+ic("check")+'<div>سُدّدت '+esc(e.n)+' بمبلغ '+F(e.a)+' ريال من خارج الراتب. <button class="lnk" data-mi="extDel" data-od="'+esc(e.id)+'">تراجع</button></div></div>'});
   var dfT=sum(r.lines.filter(function(x){return x.dfA>0.5}),function(x){return x.dfA});if(dfT>0.5)h+='<div class="tip warn">'+ic("info")+'<div>مؤجل '+F(dfT)+' ريال إلى '+ml(addM(r.m,1))+'، ويظهر هناك ضمن الأقساط.</div></div>';
   if(r.blPaid)h+='<div class="tip">'+ic("car")+'<div>تُسدَّد الدفعة النهائية '+F(r.blPaid)+' من رصيد صندوقها.</div></div>';
-  var grp=[["inc","الدخل"],["exp","المصاريف"],["ins","الأقساط"],["sav","توزيع الفائض"]];
-  grp.forEach(function(g){var ls=r.lines.filter(function(x){return x.g===g[0]});if(!ls.length)return;
+  var grp=[["inc","الدخل"],["exp","المصاريف"],["ins","الأقساط"],["due","مؤجل من "+ml(addM(r.m,-1))+" والتزامات إضافية"],["sav","توزيع الفائض"]];
+  function gOf(x){return x.g==="ins"&&(x.dfIn||x.addId)?"due":x.g}
+  var payL=r.lines.filter(function(x){return (x.g==="exp"&&x.k!=="liv")||x.g==="ins"}),payT=sum(payL,function(x){return x.plan});
+  h+='<div class="card"><div class="kv strong"><span>إجمالي المدفوعات هذا الشهر</span><span class="num">'+f2(payT)+'</span></div>'
+   +'<div class="kv"><span>فواتير وأقساط الشهر</span><span class="num">'+f2(sum(payL.filter(function(x){return gOf(x)!=="due"}),function(x){return x.plan}))+'</span></div>'
+   +'<div class="kv"><span>المؤجل والالتزامات الإضافية</span><span class="num">'+f2(sum(payL.filter(function(x){return gOf(x)==="due"}),function(x){return x.plan}))+'</span></div>'
+   +'<div class="kv strong"><span>يبقى من الراتب للمعيشة</span><span class="num">'+f2(r.lines[0].plan-payT)+'</span></div></div>';
+  grp.forEach(function(g){var ls=r.lines.filter(function(x){return gOf(x)===g[0]});if(!ls.length)return;
     var t=sum(ls,function(x){return x.plan});
     h+='<div class="grp"><h3>'+g[1]+'</h3><small>'+(g[0]==="sav"?"":"")+F(t)+'</small></div><div class="items">';
     ls.forEach(function(x,j){var diff=x.done&&Math.abs(x.act-x.plan)>0.5;
