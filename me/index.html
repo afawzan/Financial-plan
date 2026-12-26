@@ -386,7 +386,7 @@ var ENC={"salt":"fmxnyFHAAlmgozCFbHAnRA==","iv":"mCl5EFohI416MKiM","iter":600000
 var LS="khutati-me-v2",LS_OLD="khutati-me-v1";
 var AR_M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 var AR_S=["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"];
-var N=60;
+var APPV="26 ديسمبر · 4",N=60;
 var BASE=null,D=null,KEY=null,P=null,CUR=null,TAB="sum",FLOW="now",TBL="plan";
 var ST={paid:{},extra:0,cfg:{},todo:{},theme:"auto",tx:{},mer:{},trackFrom:null};
 
@@ -1049,7 +1049,7 @@ function menu(){
    +mi("moon","المظهر","theme",{auto:"تلقائي",light:"فاتح",dark:"داكن"}[ST.theme||"auto"])
    +mi("lock","قفل التطبيق","lock")
    +'<button class="mi danger" data-mi="reset" style="margin-top:14px">'+ic("trash")+'مسح جميع التأكيدات</button>'
-   +'<button class="btn" style="width:100%" data-mi="close">إغلاق</button>')}
+   +'<button class="btn" style="width:100%" data-mi="close">إغلاق</button><p class="small muted" style="text-align:center;margin:10px 0 0">الإصدار '+APPV+'</p>')}
 function mi(i,t,k,s){return '<button class="mi" data-mi="'+k+'">'+ic(i)+t+(s?'<small>'+esc(s)+'</small>':'')+'</button>'}
 var TODOS=[["t1","مراجعة إمكانية الاعتراض على المخالفة أو تقسيطها"],["t2","التحقق من متطلبات شطب السجل التجاري ورسومه"],["t3","إيقاف البطاقة الائتمانية أو خفض حدّها بعد السداد"],["t4","فتح حساب ادخار للطوارئ وآخر للزواج والدفعة النهائية"],["t5","تحديد ميزانية الزواج الكاملة مقابل "+f(40000)+""],["t6","عدم الدخول في أي تمويل أو تقسيط جديد"]];
 function scenSheet(){var marI=idx(D.marriage.due),post=P.rows[Math.min(N-1,marI+1)],bl=0;post.alloc.forEach(function(a){if(a.k==="bl")bl=a.plan});
@@ -1231,5 +1231,9 @@ function tryPin(){busy=true;var msg=$("#lockMsg");msg.className="";msg.textConte
     applyTheme();$("#lock").hidden=true;$("#app").hidden=false;recompute();CUR=P.rows[nowIdx()].m;render();setSaved(cloud);syncInbox();setTimeout(recoverHistory,2500);var asked=null;try{asked=localStorage.getItem("khutati-gh-asked")}catch(e){}if(!TOKEN&&!asked){try{localStorage.setItem("khutati-gh-asked","1")}catch(e){}setTimeout(ghSheet,600)}})
   .catch(function(){pin="";dots();msg.className="err";msg.textContent="الرقم غير صحيح";var d=$("#dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")})
   .then(function(){busy=false})}
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  var hadSW=!!navigator.serviceWorker.controller,swReload=false;
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){reg.update();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")reg.update().catch(function(){})})}).catch(function(){});
+  // a new version took over: reload once to run it (after saving any pending change)
+  navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadSW||swReload)return;swReload=true;if(typeof dirty!=="undefined"&&dirty)flush();setTimeout(function(){location.reload()},dirty||saving?1500:200)})}
 </script></body></html>
