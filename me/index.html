@@ -386,7 +386,7 @@ var ENC={"salt":"fmxnyFHAAlmgozCFbHAnRA==","iv":"mCl5EFohI416MKiM","iter":600000
 var LS="khutati-me-v2",LS_OLD="khutati-me-v1";
 var AR_M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 var AR_S=["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"];
-var APPV="26 ديسمبر · 4",N=60;
+var APPV="26 ديسمبر · 5",N=60;
 var BASE=null,D=null,KEY=null,P=null,CUR=null,TAB="sum",FLOW="now",TBL="plan";
 var ST={paid:{},extra:0,cfg:{},todo:{},theme:"auto",tx:{},mer:{},trackFrom:null};
 
@@ -536,8 +536,9 @@ function simulate(D,ST){
     var inc=L({k:"inc",g:"inc",n:"الراتب",sub:"",plan:D.salary});
     var livPlan=D.living+(afterMar?extra:0),szT=0;
     var eO=ext[m]||{};od.forEach(function(d){var a=+eO[d.id]||0;if(a>0.5&&d.rem>0.5){a=Math.min(a,d.rem);d.rem-=a;r.ext.push({id:d.id,n:d.n,a:a})}});
-    od.forEach(function(d){var a=d.seize&&d.seize[m];if(a&&d.rem>0.5){a=Math.min(a,d.rem);szT+=a;d.szNow=a}else d.szNow=0});
-    var livCut=0;if(szT>0){var base=D.salary-livPlan-sum(D.fixed,function(x){return x.a})-sum(D.loans.filter(function(l){return i<l.m}),function(l){return l.a})-(i<D.card.m?D.card.total/D.card.m:0);livCut=Math.min(livPlan,Math.max(0,szT-base));livPlan-=livCut}
+    /* a confirmed seizure amount is what was actually taken from the salary that month, even above the scheduled third */
+    od.forEach(function(d){var a=d.seize&&d.seize[m],cf=pc["sz:"+d.id];if(cf!=null&&d.rem>0.5)a=cf;if(a&&d.rem>0.5){a=Math.min(a,d.rem);szT+=a;d.szNow=a}else d.szNow=0});
+    var livCut=0;if(szT>0){var base=D.salary-livPlan-sum(D.fixed,function(x){return x.a})-sum(D.loans.filter(function(l){return i<l.m}),function(l){return l.a})-(i<D.card.m?D.card.total/D.card.m:0);livCut=0}
     var liv=L({k:"liv",g:"exp",n:"المعيشة",sub:livCut>0.5?"مخفّضة "+f(livCut)+" بسبب الحجز على الراتب":afterMar&&extra?"شاملة زيادة ما بعد الزواج "+f(extra):"المصروفات اليومية",plan:livPlan});
     var trk=typeof tracked==="function"?tracked(m):null;
     if(trk!=null&&m<=thisMonth()){liv.trk=trk;if(!liv.done&&m<thisMonth()){liv.act=Math.round(trk);liv.done=true;liv.auto=true}}
