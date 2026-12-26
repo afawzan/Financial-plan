@@ -547,6 +547,9 @@ function simulate(D,ST){
     var pm=addM(m,-1),dI=dfr[pm]||{};Object.keys(dI).forEach(function(k){var e=dI[k];if(e&&+e.a>0.5)L({k:"df:"+k,g:"ins",n:e.n||"دفعة مؤجلة",sub:"مؤجلة من "+ml(pm),plan:+e.a,dfIn:1})});
     Object.keys(adds).forEach(function(id){var e=adds[id];if(e&&e.m===m&&+e.a>0.5)L({k:"ad:"+id,g:"ins",n:e.n||"التزام",sub:"التزام إضافي",plan:+e.a,addId:id})});
     od.forEach(function(d){if(d.szNow>0.5)L({k:"sz:"+d.id,g:"ins",n:d.n,sub:"حجز على الراتب · المتبقي بعده "+f(Math.max(0,d.rem-d.szNow)),plan:d.szNow,debt:d.id,seized:1,odId:d.id,odRem:d.rem})});
+    // living shrinks to what the salary leaves after this month's obligations (deferrals, one-offs, seizures), so no artificial deficit shows
+    var oblig=sum(r.lines.filter(function(x){return x.g!=="inc"&&x.k!=="liv"}),function(x){return x.plan}),room=Math.max(0,inc.plan+Math.min(0,S.carry)-oblig);
+    if(liv.plan>room+0.5){var cut=liv.plan-room;liv.plan=room;liv.cut=(liv.cut||0)+cut;liv.sub="مخفّضة "+f(livCut+cut)+" لتغطية التزامات الشهر";if(!liv.done)liv.act=liv.plan}
     var ess=r.lines.filter(function(x){return x.g!=="inc"});
     r.essPlan=sum(ess,function(x){return x.plan});
     r.expPlan=sum(ess.filter(function(x){return x.g==="exp"}),function(x){return x.plan});
@@ -641,7 +644,7 @@ function mergeInto(base,o){var n=0;if(!o||typeof o!=="object")return 0;base.tx=b
   Object.keys(o.tx||{}).forEach(function(k){if(!base.tx[k]){base.tx[k]=o.tx[k];n++}});
   Object.keys(o.paid||{}).forEach(function(m){if(!base.paid[m]){base.paid[m]=o.paid[m];n++}});
   Object.keys(o.mer||{}).forEach(function(k){if(!base.mer[k])base.mer[k]=o.mer[k]});
-  ["dfr","ext","adds"].forEach(function(f0){base[f0]=base[f0]||{};Object.keys(o[f0]||{}).forEach(function(k){if(!base[f0][k]){base[f0][k]=o[f0][k];n++}})});return n}
+  return n}
 function recoverHistory(){if(!KEY||ST.rec>=2)return Promise.resolve(0);var got=0;
   return api("/commits?sha="+GH.branch+"&path="+GH.path+"&per_page=60").then(function(r){return r.ok?r.json():[]}).then(function(cs){var ch=Promise.resolve();
     (cs||[]).forEach(function(c){ch=ch.then(function(){return api("/contents/"+GH.path+"?ref="+c.sha).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var o=JSON.parse(b64utf8(j.content));return decS(o).then(function(st){got+=mergeInto(ST,st)}).catch(function(){})}).catch(function(){})})});
@@ -926,13 +929,13 @@ function vMon(){
   r.ext.forEach(function(e){h+='<div class="tip good">'+ic("check")+'<div>سُدّدت '+esc(e.n)+' بمبلغ '+F(e.a)+' ريال من خارج الراتب. <button class="lnk" data-mi="extDel" data-od="'+esc(e.id)+'">تراجع</button></div></div>'});
   var dfT=sum(r.lines.filter(function(x){return x.dfA>0.5}),function(x){return x.dfA});if(dfT>0.5)h+='<div class="tip warn">'+ic("info")+'<div>مؤجل '+F(dfT)+' ريال إلى '+ml(addM(r.m,1))+'، ويظهر هناك ضمن الأقساط.</div></div>';
   if(r.blPaid)h+='<div class="tip">'+ic("car")+'<div>تُسدَّد الدفعة النهائية '+F(r.blPaid)+' من رصيد صندوقها.</div></div>';
-  var grp=[["inc","الدخل"],["exp","المصاريف"],["ins","الأقساط"],["due","مؤجل من "+ml(addM(r.m,-1))+" والتزامات إضافية"],["sav","توزيع الفائض"]];
+  var grp=[["inc","الدخل"],["exp","المصاريف"],["ins","الأقساط"],["due",r.lines.some(function(x){return x.dfIn})?"مؤجل من "+ml(addM(r.m,-1))+(r.lines.some(function(x){return x.addId})?" والتزامات إضافية":""):"التزامات إضافية"],["sav","توزيع الفائض"]];
   function gOf(x){return x.g==="ins"&&(x.dfIn||x.addId)?"due":x.g}
   var payL=r.lines.filter(function(x){return (x.g==="exp"&&x.k!=="liv")||x.g==="ins"}),payT=sum(payL,function(x){return x.plan});
   h+='<div class="card"><div class="kv strong"><span>إجمالي المدفوعات هذا الشهر</span><span class="num">'+f2(payT)+'</span></div>'
    +'<div class="kv"><span>فواتير وأقساط الشهر</span><span class="num">'+f2(sum(payL.filter(function(x){return gOf(x)!=="due"}),function(x){return x.plan}))+'</span></div>'
    +'<div class="kv"><span>المؤجل والالتزامات الإضافية</span><span class="num">'+f2(sum(payL.filter(function(x){return gOf(x)==="due"}),function(x){return x.plan}))+'</span></div>'
-   +'<div class="kv strong"><span>يبقى من الراتب للمعيشة</span><span class="num">'+f2(r.lines[0].plan-payT)+'</span></div></div>';
+   +'<div class="kv strong"><span>يبقى من الراتب للمعيشة</span><span class="num">'+f2(r.lines[0].act-payT)+'</span></div></div>';
   grp.forEach(function(g){var ls=r.lines.filter(function(x){return gOf(x)===g[0]});if(!ls.length)return;
     var t=sum(ls,function(x){return x.plan});
     h+='<div class="grp"><h3>'+g[1]+'</h3><small>'+(g[0]==="sav"?"":"")+F(t)+'</small></div><div class="items">';
